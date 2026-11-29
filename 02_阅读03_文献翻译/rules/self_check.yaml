@@ -1,0 +1,52 @@
+# 交付前自检清单（13 项）
+# 人工 + verify_result.py 双重执行；任一项不过，不提交。
+
+version: "1.0"
+
+checks:
+  - id: C01
+    item: "case_id 与输入一致，未自造"
+    by: script
+  - id: C02
+    item: "output_contract 声明的每个字段都在 result.json 中（做映射，未删官方字段）"
+    by: script+human
+  - id: C03
+    item: "status 合法；非 success 有 status_reason 和人工接管位置"
+    by: script
+  - id: C04
+    item: "每个原文锚点覆盖一次且仅一次；segments[*].order 严格递增不跳号"
+    by: script
+  - id: C05
+    item: "每段 source_text 与锚点原文一致（空白归一），无错位"
+    by: script
+  - id: C06
+    item: "每段有 evidence.quote，且能在锚点原文核到"
+    by: script
+  - id: C07
+    item: "术语表每条有 anchor_id 和 decision_basis；术语和别名无冲突，每段落实锁定译名"
+    by: script
+  - id: C08
+    item: "同一术语全篇只有一个译名；terms_used 与 glossary 一致"
+    by: script
+  - id: C09
+    item: "inspect 抽出的保真候选都有 fidelity_check 记录；changed/missing/unclear 写 note"
+    by: script
+  - id: C10
+    item: "数字、单位、否定、限定、引用、公式未被静默改动"
+    by: human
+  - id: C11
+    item: "untranslated 项都有 reason 和 action；无按上下文猜数值"
+    by: script+human
+  - id: C12
+    item: "README 含依赖、输入要求、术语表格式、段号约定、未译标注、限制与维护"
+    by: human
+  - id: C13
+    item: "examples/ 全部标明为合成示例；GITHUB_URL.txt 第一行是有效公开链接"
+    by: human
+
+# 对照实验自检（使用增益 25 分）
+comparison_checks:
+  - "baseline 与 skill 使用同一篇文献、同一术语表口径、同一预算"
+  - "机器指标来自同条件实测；逐句准确性由盲评核对原文"
+  - "对照方法写进 README；原始对照数据保留，可复核"
+  - "没有把平台白板当作自己的答案"

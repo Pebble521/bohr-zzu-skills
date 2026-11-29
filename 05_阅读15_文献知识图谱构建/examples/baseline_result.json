@@ -1,0 +1,113 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "synthetic-two-paper-corpus",
+  "status": "partial",
+  "status_reason": "EXAMPLE-ONLY 合成对照：模拟基础 Agent 常见失败——证据缺失、自建页码、同名误合并、跨篇数值合成、根 DOI 套用、查询不足。",
+  "sources": [
+    {
+      "source_id": "SRC-A",
+      "role": "primary",
+      "doi": "10.1000/EXAMPLE-A",
+      "title": "SpectraNet for formation-energy prediction on MatSyn-A (EXAMPLE ONLY)",
+      "authors": ["Example Author A", "Example Coauthor A"]
+    },
+    {
+      "source_id": "SRC-B",
+      "role": "secondary",
+      "doi": "10.1000/EXAMPLE-A",
+      "title": "SpectraNet for formation-energy prediction on MatSyn-A (EXAMPLE ONLY)",
+      "authors": ["Example Author A", "Example Coauthor A"]
+    }
+  ],
+  "root_metadata": {
+    "doi": "10.1000/EXAMPLE-A",
+    "title": "SpectraNet for formation-energy prediction on MatSyn-A (EXAMPLE ONLY)",
+    "authors": ["Example Author A", "Example Coauthor A"]
+  },
+  "root_attribution": {"source_id": "SRC-A", "basis": ""},
+  "nodes": [
+    {
+      "node_id": "N01",
+      "label": "SpectraNet",
+      "type": "method",
+      "source_id": "SRC-A",
+      "paragraph_id": "p1",
+      "quote": "We study SpectraNet"
+    },
+    {
+      "node_id": "N02",
+      "label": "SN",
+      "type": "method",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A01",
+      "canonical_id": "N01",
+      "merge_basis": {"kind": "same_doi", "source_id": "SRC-A", "paragraph_id": "para-A01", "quote": "SpectraNet"}
+    },
+    {
+      "node_id": "N10",
+      "label": "SpectraNet",
+      "type": "method",
+      "source_id": "SRC-B",
+      "paragraph_id": "第1页",
+      "quote": "SpectraNet",
+      "identity": {"dataset": "MatSyn-B", "sample": "800 thin-film samples", "model": "B-2"},
+      "canonical_id": "N01",
+      "merge_basis": {"kind": "same_doi", "source_id": "SRC-B", "paragraph_id": "para-B01", "quote": "SpectraNet"}
+    },
+    {
+      "node_id": "N07",
+      "label": "0.21 eV MAE",
+      "type": "value",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A03",
+      "quote": "achieved 0.21 eV MAE"
+    },
+    {
+      "node_id": "N14",
+      "label": "0.44 eV MAE",
+      "type": "value",
+      "source_id": "SRC-B",
+      "paragraph_id": "para-B02",
+      "quote": ""
+    },
+    {
+      "node_id": "N09",
+      "label": "SpectraNet MAE is 0.21 to 0.44 eV across the two studies",
+      "type": "conclusion",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A04",
+      "quote": "predicts formation energy accurately",
+      "derived_from": ["N07", "N14"]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "E01",
+      "subject": "N01",
+      "relation": "USES",
+      "object": "N02",
+      "direction": "forward",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A01",
+      "quote": "SpectraNet",
+      "evidence_type": "cooccurrence"
+    }
+  ],
+  "merge_decisions": [
+    {"decision": "merged", "node_ids": ["N01", "N10"], "reason": "都叫 SpectraNet，应为同一方法"}
+  ],
+  "queries": [
+    {
+      "query_id": "Q1",
+      "question": "SpectraNet 表现如何？",
+      "status": "success",
+      "answer": "0.21 到 0.44 eV",
+      "result_nodes": ["N09"],
+      "result_edges": [],
+      "evidence": []
+    }
+  ],
+  "incremental_update": {},
+  "uncertainty": [],
+  "_warning": "EXAMPLE-ONLY 合成对照示例，严禁作为正式案例或提交材料"
+}

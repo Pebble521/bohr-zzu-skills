@@ -1,0 +1,56 @@
+# 受控词表｜关系类型、证据类型、状态
+# 所有取值必须是下列之一；新增词需先改本文件并记录版本。
+
+version: "1.0"
+
+relations:
+  ASSERTS: 作者明确主张或结论
+  REPORTS: 研究报告的事实/数值/观察
+  MEASURES: 测量或定义了某指标
+  COMPARES: 比较两组或两个条件
+  ASSOCIATED_WITH: 统计关联（禁止写成因果）
+  LIMITS: 限定条件、适用边界或局限
+  CONTRASTS: 对比或不一致的结果
+  CAUSES: 因果主张（仅在原文明确因果识别策略且限定成立时使用）
+
+evidence_types:
+  direct_observation: 原文直接报告的观察
+  statistical_estimate: 统计估计值（含区间、效应量）
+  author_interpretation: 作者的解读/推论
+  indirect_inference: 需经推断才能联系到断言（不得标为直接证据）
+  figure_table: 图或表中的证据（须人工看原图核对）
+
+sufficiency_levels:
+  minimal_sufficient: 片段最小且足以支撑断言
+  partial: 只支撑断言的一部分
+  insufficient: 不足以支撑断言
+
+statuses:
+  - success
+  - partial
+  - cannot_determine
+  - refused
+
+quality_flags:
+  - needs_split        # 断言不够原子
+  - overbroad          # 限定语丢失导致过宽
+  - mismatch           # 证据与断言方向/数值不一致
+  - non_minimal        # 证据片段过长
+  - unsourced          # 找不到支撑证据
+  - conflict           # 材料内部或跨章节冲突
+  - source_incomplete  # 来源元数据缺失
+  - relation_fallback  # 用了最接近的合法关系并附注
+
+# 因果红线：观察性研究、横断面、无对照组的改革评估等，禁止用 CAUSES。
+# 应使用 ASSOCIATED_WITH 或 REPORTS，并在 confidence_basis 说明。
+causality_guard:
+  forbidden_contexts:
+    - cross-sectional
+    - observational
+    - no-control-group
+    - before-after-without-control
+  required_for_CAUSES:
+    - randomized
+    - difference-in-differences
+    - instrumental-variable
+    - regression-discontinuity

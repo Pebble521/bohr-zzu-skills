@@ -1,0 +1,41 @@
+# 证据绑定与来源判据
+# 用于 verify_result.py。
+
+version: "1.0"
+
+quote_rules:
+  normalize_whitespace: true
+  must_be_contiguous: true          # 必须是原文连续片段，不允许拼接
+  min_chars: 8                      # 太短无信息量
+  max_ratio_to_anchor: 0.6          # 超过锚点 60% 长度判 non_minimal
+  allow_ellipsis: false
+
+alignment_rules:
+  # 这些元素在断言与证据之间必须一致
+  must_match:
+    - numbers                # 数字与单位
+    - negation               # 否定方向
+    - comparison_target      # 比较对象
+    - effect_measure         # 效应量名称
+    - direction              # 升高/降低/无差异
+  mismatch_flag: mismatch
+
+source_rules:
+  required_fields:
+    - paper_id
+    - authors
+    - year
+    - version
+  optional_fields:
+    - doi
+    - data_source
+  missing_policy: "写 null 并在 uncertainty 说明，禁止编造"
+  no_cross_paper_evidence: true     # 断言的证据必须来自其 source_ref 指向的论文
+
+unsupported_policy:
+  action: "保留断言，标 unsourced，写入 uncertainty；不得删除或猜测"
+  conflict_action: "两说并存，标 conflict + mismatch，status=partial"
+
+traceability:
+  chain: "assertion -> evidence.quote -> anchor_id -> source_ref -> source"
+  break_policy: "链路任一环断裂须给原因，不得静默"

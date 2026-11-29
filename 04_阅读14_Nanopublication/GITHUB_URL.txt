@@ -1,0 +1,4 @@
+PLACEHOLDER_REPLACE_BEFORE_SUBMIT
+# 提交前：第一行换成 GitHub 公开作品链接（无需登录可见）
+# 第二行可写本次提交目录中的相对文件路径，例如 SKILL.md
+# 本题 GitHub 公开链接为附加分 5 分；未登录浏览器验证可见才算有效

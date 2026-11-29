@@ -1,0 +1,22 @@
+# 交付前自检清单（12 项）——阅读01 文档解析
+
+version: "1.0"
+
+checks:
+  - {id: C01, item: "case_id 与输入一致；output_contract 全部字段已映射保留", by: script+human}
+  - {id: C02, item: "source.page_count 等于真实 PDF 页数；text_layer 如实标注", by: script+human}
+  - {id: C03, item: "status 合法；非 success 有 status_reason 与接管位置", by: script}
+  - {id: C04, item: "block_id 全局唯一；bbox 数值合法且 x1>x0,y1>y0", by: script}
+  - {id: C05, item: "reading_order 从 1 严格递增不跳号", by: script}
+  - {id: C06, item: "reading_order 与 ordered.json 一致；人工覆盖有 note 留痕", by: script}
+  - {id: C07, item: "双栏页块均标 left/right/full；无左右交错串栏", by: script}
+  - {id: C08, item: "每块 page 在 1..page_count 内，未自建页码", by: script}
+  - {id: C09, item: "evidence.anchor_text 是本块 text 的连续片段", by: script}
+  - {id: C10, item: "页眉页脚/页码归入 non_body，未混入正文", by: script+human}
+  - {id: C11, item: "unreadable 块有 note 原因；未凭空补字符或数值", by: script+human}
+  - {id: C12, item: "README 含依赖/坐标约定/栏位阈值/块类型/未读标注/限制；GITHUB_URL 有效", by: human}
+
+comparison_checks:
+  - "同 PDF、同预算跑基础 Agent 与本 Skill"
+  - "顺序正确率/块覆盖率/定位可回率/页眉页脚分离率由脚本真算"
+  - "对照数字保留原始数据，可复核；未把白板当答案"

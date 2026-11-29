@@ -1,0 +1,50 @@
+version: 1.0
+purpose: 每次交付前逐项确认，任一项不通过不得标 success
+
+checks:
+  - id: C01
+    item: case_id 与输入一致
+    severity: error
+  - id: C02
+    item: status 取值合法，非 success 有 status_reason
+    severity: error
+  - id: C03
+    item: paper_card 六块字段齐全
+    severity: error
+  - id: C04
+    item: section_notes 顺序与原文一致
+    severity: warning
+  - id: C05
+    item: 每条关键论断有非空 evidence
+    severity: error
+  - id: C06
+    item: evidence.anchor_id 存在于 anchors.json
+    severity: error
+  - id: C07
+    item: evidence.quote 能在对应锚点文本中核到（空白差异除外）
+    severity: error
+  - id: C08
+    item: 多文献时每条 evidence 有 source_id，且无跨篇数值合并
+    severity: error
+  - id: C09
+    item: 未报告/冲突/不可判断均写入 uncertainty
+    severity: error
+  - id: C10
+    item: 未使用自建页码；无位置写 none 或 null
+    severity: error
+  - id: C11
+    item: 官方 output_contract 的全部字段存在
+    severity: error
+  - id: C12
+    item: notes.md 与 result.json 内容一致、章节顺序一致
+    severity: warning
+  - id: C13
+    item: 对照实验指标来自真实运行，未手写估算值
+    severity: error
+
+deliverables:
+  - result.json
+  - notes.md
+  - verification.json
+  - change_log.md
+  - comparison.md

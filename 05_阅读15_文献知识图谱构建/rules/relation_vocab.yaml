@@ -1,0 +1,35 @@
+# 关系类型受控词表与证据类型
+# 关系类型、方向、证据类型只能取下列值；新增须先改本文件并记录版本。
+
+version: "1.0"
+
+relations:
+  USES: "方法/研究使用了某材料、数据集、样品或工具（方向：主体->客体）"
+  COMPARES: "比较了两组、两条件或两数值（方向对称语义，但边方向固定为 forward）"
+  OUTPERFORMS: "主体在报告指标上优于客体（方向固定，须有数值或原文比较证据）"
+  SUPPORTS: "证据支持某结论（方向：证据->结论）"
+  CONTRADICTS: "证据与结论矛盾或方向相反（方向：证据->结论）"
+  ASSOCIATED_WITH: "统计关联，禁止写成因果关系"
+  MEASURES: "测量或定义了某指标"
+  LIMITS: "限定条件、适用边界或局限"
+
+fixed_direction: forward
+
+direct_evidence_types:
+  direct_statement: "原文直接陈述"
+  measured_value: "原文报告的数值或比较结果"
+  author_interpretation: "作者明确自述的解读，须在 evidence_strength/note 标明"
+
+forbidden_as_direct_evidence:
+  cooccurrence: "仅共现，无直接关系陈述"
+  review_restatement: "综述转述，非原始观察"
+  speculation: "推测"
+  figure_table: "图/表证据，须人工核对原图，不得当直接文本证据"
+
+edge_rules:
+  subject_object_must_exist: true
+  subject_object_must_share_source_with_edge: true
+  relation_must_be_in_vocab: true
+  evidence_type_must_be_in_vocab: true
+  forbidden_as_direct_evidence_is_error: true
+  condition_recommended: true

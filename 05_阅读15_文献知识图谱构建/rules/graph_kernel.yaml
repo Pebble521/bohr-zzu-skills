@@ -1,0 +1,53 @@
+# 图谱内核判据｜证据绑定 / 位置口径 / 跨篇隔离 / 查询 / 增量
+# 供 check_graph.py 与 verify_result.py 使用；所有判据均须客观可判定。
+
+version: "1.0"
+scope: "阅读15 文献知识图谱构建"
+
+evidence_binding:
+  required_on_nodes: [source_id, paragraph_id, quote]
+  required_on_edges: [source_id, paragraph_id, quote]
+  quote_must_be_contiguous: true
+  quote_normalize_whitespace: true
+  min_quote_chars: 8
+  max_ratio_to_paragraph: 0.6
+  check_quote_in_anchor: true
+  failure: "缺任一字段或 quote 无法在对应段落原文中核到连续片段 -> error"
+
+locator_policy:
+  allowed_id_kind: "组织方提供的 JATS paragraph_id"
+  for forbidden_page_patterns:
+    - "^p\\s*\\d+$"
+    - "^page\\s*\\d+$"
+    - "^第\\s*\\d+\\s*页$"
+    - "^\\d+\\s*页$"
+    - "^p\\s*\\d+\\s*[-/]\\s*\\d+$"
+  note: "本包无 PDF 页码；把自建 p1 / 第1页 当定位一律 error，不因同篇多文件格式而放宽。"
+  cross_format_note: "同一篇的 JSON/Markdown/XML 多种格式不算跨篇证据，但仍只用材料真实 ID。"
+
+cross_source_isolation:
+  one_source_per_item: true
+  derived_from_must_be_single_source: true
+  forbid_cross_source_edge_endpoints: true
+  root_metadata_owner: "corpus_manifest.role=primary 的 source_id（第一篇）"
+  root_fields: [doi, title, authors]
+  forbidden:
+    - "把不同 source_id 的实验条件/样本/数值合成一个结论节点或边"
+    - "把根 DOI/title/authors 套到非第一篇来源"
+    - "把同名方法/材料术语当成同一物理样品、模型实例或数据集"
+
+query_policy:
+  min_queries: 3
+  required_per_query: [query_id, question, status, answer, result_nodes, result_edges, evidence]
+  no_result_status: "no_result"
+  no_result_answer: "无法确定"
+  no_result_may_have_empty_evidence: true
+  referenced_ids_must_exist: true
+
+incremental_policy:
+  required_fields: [base_source_id, added_source_id, preserved_node_ids, records]
+  preserved_ids_must_exist: true
+  record_actions: [added, merged, distinct, conflict, unchanged]
+  note: "新论文加入时保留既有节点编号；新增/合并/冲突均须有记录。"
+
+statuses: [success, partial, cannot_determine, refused]

@@ -1,0 +1,45 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "synthetic-observational-cohort",
+  "task": "把 Results 段拆成原子科研断言，逐条绑定最小充分证据与来源，按受控词表导出。",
+  "source": {
+    "paper_id": "EXAMPLE-PAPER-01",
+    "title": "A synthetic observational study of a payment reform (EXAMPLE ONLY)",
+    "authors": ["Example Author", "Second Author"],
+    "year": 2025,
+    "version": "v1",
+    "doi": null,
+    "data_source": "synthetic claims database"
+  },
+  "materials": [
+    {
+      "paragraph_id": "p1",
+      "section": "Methods",
+      "text": "This synthetic cohort included 12000 adult residents and used a before-after design without a concurrent control group."
+    },
+    {
+      "paragraph_id": "p2",
+      "section": "Results",
+      "text": "Mean annual expenditure decreased from 10200 to 9400 currency units after the reform."
+    },
+    {
+      "paragraph_id": "p3",
+      "section": "Results",
+      "text": "The change was not statistically significant (P=0.21) and the authors concluded that no significant effect was observed."
+    },
+    {
+      "paragraph_id": "p4",
+      "section": "Results",
+      "text": "Drug expenditure increased by 8% while hospital expenditure decreased by 12% in the same period."
+    },
+    {
+      "paragraph_id": "p5",
+      "section": "Discussion",
+      "text": "The absence of a control group limits any causal interpretation of the observed changes."
+    }
+  ],
+  "output_contract": {
+    "required": ["case_id", "status", "assertions", "uncertainty"]
+  },
+  "_warning": "合成示例，严禁作为正式案例或提交材料"
+}

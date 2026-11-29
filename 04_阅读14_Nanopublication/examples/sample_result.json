@@ -1,0 +1,181 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "synthetic-observational-cohort",
+  "status": "success",
+  "task_scope": {
+    "requested": "把 Results/Discussion 结论拆成原子断言并绑定证据与来源",
+    "covered_anchors": ["p1", "p2", "p3", "p4", "p5"],
+    "skipped_anchors": []
+  },
+  "source": {
+    "paper_id": "EXAMPLE-PAPER-01",
+    "title": "A synthetic observational study of a payment reform (EXAMPLE ONLY)",
+    "authors": ["Example Author", "Second Author"],
+    "year": 2025,
+    "version": "v1",
+    "doi": null,
+    "data_source": "synthetic claims database"
+  },
+  "assertions": [
+    {
+      "assertion_id": "a1",
+      "text": "The synthetic cohort included 12000 adult residents.",
+      "subject": "synthetic cohort",
+      "relation": "REPORTS",
+      "object": "12000 adult residents",
+      "qualifier": {"population": "adult residents", "condition": null, "timeframe": null, "scope": "synthetic cohort"},
+      "anchor_id": "s1",
+      "evidence": {
+        "quote": "included 12000 adult residents",
+        "locator": "paragraph_id=p1",
+        "evidence_type": "direct_observation",
+        "sufficiency": "minimal_sufficient"
+      },
+      "source_ref": {"paper_id": "EXAMPLE-PAPER-01", "authors": ["Example Author", "Second Author"], "year": 2025, "version": "v1", "doi": null},
+      "confidence_basis": "原文直接报告样本量，数字与单位一致。",
+      "quality_flags": []
+    },
+    {
+      "assertion_id": "a2",
+      "text": "The study used a before-after design without a concurrent control group.",
+      "subject": "study design",
+      "relation": "REPORTS",
+      "object": "before-after design without a concurrent control group",
+      "qualifier": {"population": null, "condition": null, "timeframe": null, "scope": "study design"},
+      "anchor_id": "s1",
+      "evidence": {
+        "quote": "used a before-after design without a concurrent control group",
+        "locator": "paragraph_id=p1",
+        "evidence_type": "direct_observation",
+        "sufficiency": "minimal_sufficient"
+      },
+      "source_ref": {"paper_id": "EXAMPLE-PAPER-01", "authors": ["Example Author", "Second Author"], "year": 2025, "version": "v1", "doi": null},
+      "confidence_basis": "原文明确说明设计类型，是后续因果红线判据依据。",
+      "quality_flags": []
+    },
+    {
+      "assertion_id": "a3",
+      "text": "Mean annual expenditure decreased from 10200 to 9400 currency units after the reform.",
+      "subject": "mean annual expenditure",
+      "relation": "REPORTS",
+      "object": "decreased from 10200 to 9400 currency units",
+      "qualifier": {"population": "adult residents", "condition": null, "timeframe": "after the reform", "scope": null},
+      "anchor_id": "s2",
+      "evidence": {
+        "quote": "decreased from 10200 to 9400 currency units after the reform",
+        "locator": "paragraph_id=p2",
+        "evidence_type": "statistical_estimate",
+        "sufficiency": "minimal_sufficient"
+      },
+      "source_ref": {"paper_id": "EXAMPLE-PAPER-01", "authors": ["Example Author", "Second Author"], "year": 2025, "version": "v1", "doi": null},
+      "confidence_basis": "描述性数值变化，保留前后两个端点；不推断因果。",
+      "quality_flags": []
+    },
+    {
+      "assertion_id": "a4",
+      "text": "The reported change was not statistically significant (P=0.21).",
+      "subject": "the reported change",
+      "relation": "REPORTS",
+      "object": "not statistically significant (P=0.21)",
+      "qualifier": {"population": null, "condition": null, "timeframe": null, "scope": "statistical test"},
+      "anchor_id": "s3",
+      "evidence": {
+        "quote": "The change was not statistically significant (P=0.21)",
+        "locator": "paragraph_id=p3",
+        "evidence_type": "statistical_estimate",
+        "sufficiency": "minimal_sufficient"
+      },
+      "source_ref": {"paper_id": "EXAMPLE-PAPER-01", "authors": ["Example Author", "Second Author"], "year": 2025, "version": "v1", "doi": null},
+      "confidence_basis": "否定方向与 P 值一致，证据片段保留否定词。",
+      "quality_flags": []
+    },
+    {
+      "assertion_id": "a5",
+      "text": "The authors concluded that no significant effect was observed.",
+      "subject": "the authors",
+      "relation": "ASSERTS",
+      "object": "no significant effect was observed",
+      "qualifier": {"population": null, "condition": null, "timeframe": null, "scope": "author interpretation"},
+      "anchor_id": "s3",
+      "evidence": {
+        "quote": "the authors concluded that no significant effect was observed",
+        "locator": "paragraph_id=p3",
+        "evidence_type": "author_interpretation",
+        "sufficiency": "minimal_sufficient"
+      },
+      "source_ref": {"paper_id": "EXAMPLE-PAPER-01", "authors": ["Example Author", "Second Author"], "year": 2025, "version": "v1", "doi": null},
+      "confidence_basis": "这是作者解读而非独立统计证据，标 author_interpretation。",
+      "quality_flags": []
+    },
+    {
+      "assertion_id": "a6",
+      "text": "Drug expenditure increased by 8% in the same period.",
+      "subject": "drug expenditure",
+      "relation": "REPORTS",
+      "object": "increased by 8%",
+      "qualifier": {"population": null, "condition": null, "timeframe": "in the same period", "scope": null},
+      "anchor_id": "s4",
+      "evidence": {
+        "quote": "Drug expenditure increased by 8%",
+        "locator": "paragraph_id=p4",
+        "evidence_type": "statistical_estimate",
+        "sufficiency": "minimal_sufficient"
+      },
+      "source_ref": {"paper_id": "EXAMPLE-PAPER-01", "authors": ["Example Author", "Second Author"], "year": 2025, "version": "v1", "doi": null},
+      "confidence_basis": "原文 while 连接两个独立变化，已拆为两条断言。",
+      "quality_flags": []
+    },
+    {
+      "assertion_id": "a7",
+      "text": "Hospital expenditure decreased by 12% in the same period.",
+      "subject": "hospital expenditure",
+      "relation": "REPORTS",
+      "object": "decreased by 12%",
+      "qualifier": {"population": null, "condition": null, "timeframe": "in the same period", "scope": null},
+      "anchor_id": "s4",
+      "evidence": {
+        "quote": "hospital expenditure decreased by 12% in the same period",
+        "locator": "paragraph_id=p4",
+        "evidence_type": "statistical_estimate",
+        "sufficiency": "minimal_sufficient"
+      },
+      "source_ref": {"paper_id": "EXAMPLE-PAPER-01", "authors": ["Example Author", "Second Author"], "year": 2025, "version": "v1", "doi": null},
+      "confidence_basis": "与 a6 分列，避免把两个方向相反的变化塞进一条断言。",
+      "quality_flags": []
+    },
+    {
+      "assertion_id": "a8",
+      "text": "The absence of a control group limits causal interpretation of the observed changes.",
+      "subject": "absence of a control group",
+      "relation": "LIMITS",
+      "object": "causal interpretation of the observed changes",
+      "qualifier": {"population": null, "condition": null, "timeframe": null, "scope": "study limitation"},
+      "anchor_id": "s5",
+      "evidence": {
+        "quote": "The absence of a control group limits any causal interpretation",
+        "locator": "paragraph_id=p5",
+        "evidence_type": "author_interpretation",
+        "sufficiency": "minimal_sufficient"
+      },
+      "source_ref": {"paper_id": "EXAMPLE-PAPER-01", "authors": ["Example Author", "Second Author"], "year": 2025, "version": "v1", "doi": null},
+      "confidence_basis": "作者自述局限；用 LIMITS 而非 CAUSES，符合观察性研究红线。",
+      "quality_flags": []
+    }
+  ],
+  "dedup_decisions": [
+    {
+      "decision": "keep_separate",
+      "assertion_ids": ["a6", "a7"],
+      "basis": "同一时期的药物支出与住院支出是两个不同结局，方向相反，不得合并。"
+    }
+  ],
+  "quality_check": [
+    {"check": "causality_guard", "result": "pass", "note": "观察性前后对照，无 CAUSES 断言；局限用 LIMITS 表达。"}
+  ],
+  "uncertainty": [
+    {"item": "因果解释", "reason": "无同期对照组，材料明确限制因果解释", "action": "不得将 a3/a6/a7 升级为因果断言"},
+    {"item": "DOI", "reason": "合成材料未提供 DOI", "value": null}
+  ],
+  "changes": [],
+  "_warning": "合成示例，严禁提交"
+}

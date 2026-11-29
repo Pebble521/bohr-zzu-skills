@@ -1,0 +1,92 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "synthetic-two-paper-corpus",
+  "task": "从两篇独立论文抽取实体与关系，逐条绑定原文证据，处理别名合并与跨篇冲突，并回答至少三个查询。",
+  "doi": "10.1000/EXAMPLE-A",
+  "title": "SpectraNet for formation-energy prediction on MatSyn-A (EXAMPLE ONLY)",
+  "authors": ["Example Author A", "Example Coauthor A"],
+  "locator_type": "JATS paragraph_id; this package has NO PDF page numbers",
+  "corpus_manifest": [
+    {
+      "source_id": "SRC-A",
+      "role": "primary",
+      "doi": "10.1000/EXAMPLE-A",
+      "title": "SpectraNet for formation-energy prediction on MatSyn-A (EXAMPLE ONLY)",
+      "authors": ["Example Author A", "Example Coauthor A"],
+      "source_hash": "sha256-EXAMPLE-A-0000",
+      "license": "CC-BY-4.0-EXAMPLE"
+    },
+    {
+      "source_id": "SRC-B",
+      "role": "secondary",
+      "doi": "10.1000/EXAMPLE-B",
+      "title": "A synthetic benchmark of SpectraNet on MatSyn-B thin films (EXAMPLE ONLY)",
+      "authors": ["Example Author B"],
+      "source_hash": "sha256-EXAMPLE-B-0000",
+      "license": "CC-BY-4.0-EXAMPLE"
+    }
+  ],
+  "material": {
+    "description": "aggregate index only; text lives in primary_material / secondary_material",
+    "paragraph_refs": [
+      {"source_id": "SRC-A", "paragraph_id": "para-A01", "locator": "paragraph_id=para-A01"},
+      {"source_id": "SRC-A", "paragraph_id": "para-A02", "locator": "paragraph_id=para-A02"},
+      {"source_id": "SRC-A", "paragraph_id": "para-A03", "locator": "paragraph_id=para-A03"},
+      {"source_id": "SRC-A", "paragraph_id": "para-A04", "locator": "paragraph_id=para-A04"},
+      {"source_id": "SRC-B", "paragraph_id": "para-B01", "locator": "paragraph_id=para-B01"},
+      {"source_id": "SRC-B", "paragraph_id": "para-B02", "locator": "paragraph_id=para-B02"},
+      {"source_id": "SRC-B", "paragraph_id": "para-B03", "locator": "paragraph_id=para-B03"}
+    ]
+  },
+  "primary_material": {
+    "source_id": "SRC-A",
+    "role": "primary",
+    "paragraphs": [
+      {
+        "paragraph_id": "para-A01",
+        "section": "Introduction",
+        "text": "We study SpectraNet (SN), a graph neural network for predicting formation energy on the MatSyn-A dataset."
+      },
+      {
+        "paragraph_id": "para-A02",
+        "section": "Methods",
+        "text": "SpectraNet was trained on 12000 synthetic crystals with model instance A-1."
+      },
+      {
+        "paragraph_id": "para-A03",
+        "section": "Results",
+        "text": "SpectraNet achieved 0.21 eV MAE on MatSyn-A, outperforming the baseline 0.35 eV."
+      },
+      {
+        "paragraph_id": "para-A04",
+        "section": "Discussion",
+        "text": "These results indicate SN predicts formation energy accurately on MatSyn-A."
+      }
+    ]
+  },
+  "secondary_material": {
+    "source_id": "SRC-B",
+    "role": "secondary",
+    "paragraphs": [
+      {
+        "paragraph_id": "para-B01",
+        "section": "Introduction",
+        "text": "We apply SpectraNet to the MatSyn-B thin-film dataset with model instance B-2."
+      },
+      {
+        "paragraph_id": "para-B02",
+        "section": "Results",
+        "text": "SpectraNet obtained 0.44 eV MAE on MatSyn-B using 800 samples."
+      },
+      {
+        "paragraph_id": "para-B03",
+        "section": "Results",
+        "text": "The baseline achieved 0.40 eV MAE, so SpectraNet did not outperform the baseline on MatSyn-B."
+      }
+    ]
+  },
+  "output_contract": {
+    "required": ["case_id", "status", "sources", "root_metadata", "root_attribution", "nodes", "edges", "queries", "incremental_update", "uncertainty"]
+  },
+  "_warning": "EXAMPLE-ONLY 合成示例，严禁作为正式案例或提交材料"
+}

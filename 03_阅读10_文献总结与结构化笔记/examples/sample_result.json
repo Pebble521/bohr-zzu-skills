@@ -1,0 +1,231 @@
+{
+  "_warning": "SYNTHETIC EXAMPLE — 合成结果，仅演示字段与锚点写法，严禁作为正式案例结果提交",
+  "case_id": "SYNTHETIC-EXAMPLE-DO-NOT-SUBMIT",
+  "input_id": "paperA; paperB",
+  "status": "partial",
+  "status_reason": "合成示例：两篇材料样本不同，按 R4 未做跨篇合并；paperA 的参考文献列表未在输入中提供，列为人工确认项。",
+  "paper_card": {
+    "research_question": {
+      "value": "某市县域住院费用的时空异质性",
+      "evidence": [
+        {
+          "anchor_id": "p1",
+          "source_id": "paperA",
+          "location": "paragraph_id=p1",
+          "quote": "本研究关注某市县域住院费用的时空异质性",
+          "strength": "direct"
+        }
+      ]
+    },
+    "data": {
+      "value": "市级卫生健康统计年鉴，2019—2024 年，157 个县，县域年度尺度",
+      "evidence": [
+        {
+          "anchor_id": "p2",
+          "source_id": "paperA",
+          "location": "paragraph_id=p2",
+          "quote": "覆盖157个县",
+          "strength": "direct"
+        }
+      ]
+    },
+    "method_conditions": {
+      "value": "时空变系数模型，纳入 8 个解释变量，县域年度尺度报告",
+      "evidence": [
+        {
+          "anchor_id": "p1",
+          "source_id": "paperA",
+          "location": "paragraph_id=p1",
+          "quote": "采用时空变系数模型进行分析",
+          "strength": "direct"
+        },
+        {
+          "anchor_id": "p2",
+          "source_id": "paperA",
+          "location": "paragraph_id=p2",
+          "quote": "模型纳入8个解释变量",
+          "strength": "direct"
+        }
+      ]
+    },
+    "findings": [
+      {
+        "text": "县域间人均住院费用差异明显；部分系数存在显著时空变化",
+        "scope": "该市 2019—2024 年县域年度数据",
+        "evidence": [
+          {
+            "anchor_id": "p3",
+            "source_id": "paperA",
+            "location": "paragraph_id=p3",
+            "quote": "县域间人均住院费用差异明显",
+            "strength": "direct"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      {
+        "text": "未纳入个体层面费用数据，不能解释县内差异",
+        "evidence": [
+          {
+            "anchor_id": "p4",
+            "source_id": "paperA",
+            "location": "paragraph_id=p4",
+            "quote": "本研究未纳入个体层面费用数据",
+            "strength": "direct"
+          }
+        ]
+      }
+    ],
+    "preconditions": [
+      {
+        "text": "结论适用于该市 2019—2024 年县域年度数据，且以所用统计口径为准",
+        "evidence": [
+          {
+            "anchor_id": "p4",
+            "source_id": "paperA",
+            "location": "paragraph_id=p4",
+            "quote": "结论适用于该市2019至2024年县域年度数据",
+            "strength": "direct"
+          }
+        ]
+      }
+    ]
+  },
+  "section_notes": [
+    {
+      "section": "摘要",
+      "order": 1,
+      "summary": "提出研究问题与数据、方法范围",
+      "evidence": [
+        {
+          "anchor_id": "p1",
+          "source_id": "paperA",
+          "location": "paragraph_id=p1",
+          "quote": "摘要 本研究关注某市县域住院费用的时空异质性",
+          "strength": "direct"
+        }
+      ]
+    },
+    {
+      "section": "数据与方法",
+      "order": 2,
+      "summary": "说明数据来源、县数、变量数与分析尺度",
+      "evidence": [
+        {
+          "anchor_id": "p2",
+          "source_id": "paperA",
+          "location": "paragraph_id=p2",
+          "quote": "数据来自市级卫生健康统计年鉴",
+          "strength": "direct"
+        }
+      ]
+    },
+    {
+      "section": "结果",
+      "order": 3,
+      "summary": "报告费用差异与系数时空变化",
+      "evidence": [
+        {
+          "anchor_id": "p3",
+          "source_id": "paperA",
+          "location": "paragraph_id=p3",
+          "quote": "模型估计显示部分系数存在显著时空变化",
+          "strength": "direct"
+        }
+      ]
+    },
+    {
+      "section": "讨论与局限",
+      "order": 4,
+      "summary": "说明个体数据缺失与适用范围",
+      "evidence": [
+        {
+          "anchor_id": "p4",
+          "source_id": "paperA",
+          "location": "paragraph_id=p4",
+          "quote": "因此不能解释县内差异",
+          "strength": "direct"
+        }
+      ]
+    }
+  ],
+  "knowledge_points": [
+    {
+      "term": "时空变系数模型",
+      "aliases": ["STVC"],
+      "definition": "原文用于分析县域住院费用时空异质性的方法",
+      "evidence": [
+        {
+          "anchor_id": "p1",
+          "source_id": "paperA",
+          "location": "paragraph_id=p1",
+          "quote": "采用时空变系数模型进行分析",
+          "strength": "direct"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim": "该市县域间人均住院费用存在差异",
+      "scope": "2019—2024 年县域年度尺度",
+      "confidence": "high",
+      "evidence": [
+        {
+          "anchor_id": "p3",
+          "source_id": "paperA",
+          "location": "paragraph_id=p3",
+          "quote": "县域间人均住院费用差异明显",
+          "strength": "direct"
+        }
+      ]
+    },
+    {
+      "claim": "某省县域卫生资源配置差异随时间缩小",
+      "scope": "该省 2018—2023 年面板数据，不可外推到个人医疗费用",
+      "confidence": "high",
+      "evidence": [
+        {
+          "anchor_id": "q2",
+          "source_id": "paperB",
+          "location": "paragraph_id=q2",
+          "quote": "该结论仅适用于该省样本",
+          "strength": "direct"
+        }
+      ]
+    }
+  ],
+  "source_map": [
+    {
+      "source_id": "paperA",
+      "label": "合成示例：某市县域住院费用研究",
+      "locator_type": "paragraph_id"
+    },
+    {
+      "source_id": "paperB",
+      "label": "合成示例：某省县域卫生资源配置研究",
+      "locator_type": "paragraph_id"
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "paperA 参考文献列表",
+      "reason": "输入材料未提供",
+      "action": "人工补充原文参考文献后再做引用覆盖核对"
+    },
+    {
+      "item": "两篇材料的“县域”表述",
+      "reason": "地域、年份、指标均不同，按 R4 不合并",
+      "action": "如需比较，先确认是否同一总体"
+    }
+  ],
+  "changes": [
+    {
+      "field": "knowledge_points[0].aliases",
+      "from": null,
+      "to": ["STVC"],
+      "reason": "示例：按原文同义表述归并，未跨文献合并"
+    }
+  ]
+}

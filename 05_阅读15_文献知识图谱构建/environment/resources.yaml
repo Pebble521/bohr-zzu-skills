@@ -1,0 +1,49 @@
+# 资源声明｜阅读15 文献知识图谱构建
+# 路径相对于本文件所在目录；本题不依赖任何外部下载资源。
+
+version: "1.0"
+name: evidence-bound-literature-kg
+
+runtime:
+  language: python3
+  min_version: "3.8"
+  dependencies: []          # 全部脚本仅用 Python 标准库
+  preinstalled_paths: []    # 不声明未确认的路径
+
+bundled:
+  - path: ../SKILL.md
+    type: skill
+  - path: ../FIELD_DICT.md
+    type: documentation
+  - path: ../rules/graph_kernel.yaml
+    type: rules
+  - path: ../rules/alias_merge.yaml
+    type: rules
+  - path: ../rules/relation_vocab.yaml
+    type: controlled_vocabulary
+  - path: ../rules/self_check.yaml
+    type: rules
+  - path: ../scripts/inspect_case.py
+    type: script
+  - path: ../scripts/check_graph.py
+    type: script
+  - path: ../scripts/verify_result.py
+    type: script
+  - path: ../scripts/compare.py
+    type: script
+  - path: ../examples/
+    type: examples
+    note: "全部为合成示例，标注 EXAMPLE-ONLY，严禁作为正式案例提交"
+
+entry_points:
+  inspect: "python3 scripts/inspect_case.py --case /input/case.json --out /app/work"
+  check: "python3 scripts/check_graph.py --result /app/output/result.json --case /input/case.json --out /app/output/verification.json"
+  verify: "python3 scripts/verify_result.py --result /app/output/result.json --case /input/case.json --out /app/output/verification.json"
+  verify_tamper: "python3 scripts/verify_result.py --result /app/output/result.json --case /input/case.json --tamper-test"
+  compare: "python3 scripts/compare.py --baseline BASELINE.json --skill /app/output/result.json --case /input/case.json --out /app/output/comparison.md"
+
+limits:
+  max_files: 50
+  max_file_kb: 500
+  max_total_mb: 2
+  no_symlinks: true

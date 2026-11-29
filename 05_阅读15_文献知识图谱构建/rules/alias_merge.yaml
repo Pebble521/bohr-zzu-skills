@@ -1,0 +1,33 @@
+# 别名归一与合并决策判据
+# 供 check_graph.py 使用：合并必须有依据；同名不同对象禁止强制合并。
+
+version: "1.0"
+
+merge_rules:
+  alias_node_requirements:
+    - "每个别名节点仍须绑定 source_id + paragraph_id + quote（证据绑定不因合并而豁免）"
+    - "若 canonical_id 指向不同节点，则必须提供 merge_basis"
+  required_merge_basis_fields: [kind, source_id, paragraph_id, quote, reason]
+  allowed_kinds:
+    same_doi: "两对象来自同一 DOI（须能核到两篇 DOI 相同）"
+    full_abbrev: "全称与缩写，且在同一来源内有原文并列证据"
+    author_stated_same_object: "作者自述为同一对象，须有原文短引"
+  cross_source_merge:
+    allowed_kind: same_doi
+    must_verify_equal_doi: true
+    note: "跨 source_id 的合并只允许 same_doi，且必须核到两来源 DOI 一致；否则判 error。"
+
+distinct_rules:
+  trigger: "同名（label 归一后相同）节点来自不同 source_id，且 identity 的 dataset/sample/model 任一不同"
+  required_record: "merge_decisions 中须有 decision=distinct 且包含双方 node_id"
+  forbidden:
+    - "用 canonical_id 把同名不同对象指向同一节点"
+    - "merge_decisions 写入 decision=merged 覆盖同名不同对象"
+    - "用 same_doi 作为依据但两来源 DOI 实际不同"
+  failure: "同名不同对象被强制合并 -> error；未记录 distinct -> error"
+  note: "相同通用方法/材料术语不代表两篇使用相同物理样品、模型实例、数据集或实验条件；不能强迫每个别名都合并。"
+
+identity_keys: [dataset, sample, model, condition]
+candidate_rejected_kind: "candidate_rejected"
+
+decision_vocab: [merged, distinct, candidate_rejected]

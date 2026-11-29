@@ -1,0 +1,30 @@
+# 资源入口声明（Harbor Runtime contract: environment/resources.yaml）
+# 本作品所有 bundled 文件均相对本文件所在目录；无外部二进制依赖。
+
+version: "1.0"
+skill_name: "evidence-anchored-paper-notes"
+entry_point: "../SKILL.md"
+
+runtime:
+  python: ">=3.9"
+  external_packages: []      # 仅标准库，无需安装
+  network_at_runtime: false  # 运行时不调用外部模型 API
+
+bundled_files:
+  - path: "../FIELD_DICT.md"
+    role: "字段字典"
+  - path: "../rules/evidence_and_status.yaml"
+    role: "证据锚点、状态判据与不确定性标注"
+  - path: "../rules/self_check.yaml"
+    role: "交付前 13 项自检清单"
+  - path: "../scripts/inspect_case.py"
+    role: "Step 0 摸底：从 case.json 抽锚点"
+  - path: "../scripts/verify_result.py"
+    role: "Step 3 校验：证据/字段/状态"
+  - path: "../scripts/compare.py"
+    role: "Step 4 同口径对照表"
+
+notes:
+  - "examples/ 仅为合成示例，严禁作为正式案例结果提交。"
+  - "正式输入由平台提供：/input/case.json 与 task.md。"
+  - "最终产物写 /app/output，必须含 case_id 与 output_contract 全部字段。"

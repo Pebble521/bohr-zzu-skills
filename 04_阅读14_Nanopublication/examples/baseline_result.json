@@ -1,0 +1,62 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "synthetic-observational-cohort",
+  "status": "partial",
+  "status_reason": "合成示例：模拟基础 Agent 常见失败——整段塞断言、证据与来源缺失。",
+  "task_scope": {
+    "requested": "把 Results/Discussion 结论拆成原子断言并绑定证据与来源",
+    "covered_anchors": ["p2", "p3", "p4"],
+    "skipped_anchors": ["p1", "p5"]
+  },
+  "source": {
+    "paper_id": null,
+    "title": null,
+    "authors": null,
+    "year": null,
+    "version": null,
+    "doi": null,
+    "data_source": null
+  },
+  "assertions": [
+    {
+      "assertion_id": "b1",
+      "text": "Mean annual expenditure decreased from 10200 to 9400 currency units after the reform and drug expenditure increased by 8% while hospital expenditure decreased by 12%, the change was not statistically significant and the authors concluded that no significant effect was observed.",
+      "subject": "the reform",
+      "relation": "CAUSES",
+      "object": "expenditure changes",
+      "qualifier": {"population": null, "condition": null, "timeframe": null, "scope": null},
+      "anchor_id": "s2",
+      "evidence": {
+        "quote": "Mean annual expenditure decreased from 10200 to 9400 currency units after the reform",
+        "locator": "paragraph_id=p2",
+        "evidence_type": "direct_observation",
+        "sufficiency": "minimal_sufficient"
+      },
+      "source_ref": {"paper_id": null, "authors": null, "year": null, "version": null, "doi": null},
+      "confidence_basis": "",
+      "quality_flags": ["needs_split", "overbroad"]
+    },
+    {
+      "assertion_id": "b2",
+      "text": "The change was not statistically significant (P=0.21) and the authors concluded that no significant effect was observed.",
+      "subject": "the change",
+      "relation": "ASSERTS",
+      "object": "no significant effect",
+      "qualifier": {"population": null, "condition": null, "timeframe": null, "scope": null},
+      "anchor_id": "s3",
+      "evidence": {
+        "quote": "",
+        "locator": "paragraph_id=p3",
+        "evidence_type": "direct_observation",
+        "sufficiency": "minimal_sufficient"
+      },
+      "source_ref": {"paper_id": null, "authors": null, "year": null, "version": null, "doi": null},
+      "confidence_basis": "",
+      "quality_flags": ["needs_split", "unsourced"]
+    }
+  ],
+  "dedup_decisions": [],
+  "quality_check": [],
+  "uncertainty": [],
+  "_warning": "合成对照示例，严禁提交"
+}

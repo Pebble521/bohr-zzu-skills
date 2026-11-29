@@ -1,0 +1,38 @@
+version: 1.0
+purpose: 阅读10｜证据锚点格式与状态判据
+
+anchor_priority:
+  - paragraph_id      # JATS / XML 原文段落 ID，最优
+  - block_id          # 版式区块 ID
+  - section_id        # 章节 ID
+  - auto              # 脚本生成的临时 ID，必须标 synthetic 并写入 uncertainty
+  - page              # 仅当输入真实给出页码
+
+forbidden:
+  - 自建页码冒充原 PDF 页码
+  - 把未报告写成 0 / 无 / 不详之外的具体数值
+  - 把不同论文的样本、条件、数值合并成一个结论
+  - 把 inferred 证据写成 direct
+  - 无 evidence 的关键论断
+  - 预制答案或正式案例结果
+
+status_enum: [success, partial, cannot_determine, refused]
+
+status_rules:
+  success: 全部要求字段齐备且每条关键论断可回链
+  partial: 部分字段缺失或部分锚点不可核，已写明缺口
+  cannot_determine: 输入不可读/无文字层，无法判断内容
+  refused: 权限受限或任务与材料根本冲突，拒答并给出接管位置
+
+evidence_strength:
+  direct: 原文直接陈述，quote 可在锚点文本中核到
+  inferred: 基于原文推断，必须写明依据，不得当作作者结论
+
+cross_source_rule:
+  default: 不合并
+  allow_merge_if:
+    - 同一 source_id 内的别名归并
+    - 给出可解释判据并记录在 changes.reason
+  never_merge:
+    - 不同论文的样本量、数值结果、实验条件
+    - 同名的通用方法术语所指的不同实例

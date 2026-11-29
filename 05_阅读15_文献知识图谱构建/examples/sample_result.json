@@ -1,0 +1,346 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "synthetic-two-paper-corpus",
+  "status": "success",
+  "task_scope": {
+    "requested": "两篇独立论文的实体/关系抽取、证据绑定、别名合并、跨篇隔离与查询",
+    "covered_sources": ["SRC-A", "SRC-B"],
+    "covered_paragraphs": ["para-A01", "para-A02", "para-A03", "para-A04", "para-B01", "para-B02", "para-B03"],
+    "skipped_paragraphs": []
+  },
+  "sources": [
+    {
+      "source_id": "SRC-A",
+      "role": "primary",
+      "doi": "10.1000/EXAMPLE-A",
+      "title": "SpectraNet for formation-energy prediction on MatSyn-A (EXAMPLE ONLY)",
+      "authors": ["Example Author A", "Example Coauthor A"],
+      "source_hash": "sha256-EXAMPLE-A-0000",
+      "license": "CC-BY-4.0-EXAMPLE"
+    },
+    {
+      "source_id": "SRC-B",
+      "role": "secondary",
+      "doi": "10.1000/EXAMPLE-B",
+      "title": "A synthetic benchmark of SpectraNet on MatSyn-B thin films (EXAMPLE ONLY)",
+      "authors": ["Example Author B"],
+      "source_hash": "sha256-EXAMPLE-B-0000",
+      "license": "CC-BY-4.0-EXAMPLE"
+    }
+  ],
+  "root_metadata": {
+    "doi": "10.1000/EXAMPLE-A",
+    "title": "SpectraNet for formation-energy prediction on MatSyn-A (EXAMPLE ONLY)",
+    "authors": ["Example Author A", "Example Coauthor A"]
+  },
+  "root_attribution": {
+    "source_id": "SRC-A",
+    "basis": "根级 DOI/title/authors 与 corpus_manifest.role=primary 均指向第一篇 SRC-A，不得套到 SRC-B"
+  },
+  "nodes": [
+    {
+      "node_id": "N01",
+      "label": "SpectraNet",
+      "type": "method",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A01",
+      "quote": "SpectraNet (SN), a graph neural network",
+      "identity": {"dataset": "MatSyn-A", "sample": "12000 synthetic crystals", "model": "A-1"},
+      "note": "第一篇的方法节点（规范节点）"
+    },
+    {
+      "node_id": "N02",
+      "label": "SN",
+      "type": "method",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A01",
+      "quote": "SpectraNet (SN)",
+      "canonical_id": "N01",
+      "merge_basis": {
+        "kind": "full_abbrev",
+        "source_id": "SRC-A",
+        "paragraph_id": "para-A01",
+        "quote": "SpectraNet (SN)",
+        "reason": "同段内 SN 是 SpectraNet 的唯一缩写，指同一对象"
+      },
+      "identity": {"dataset": "MatSyn-A", "sample": "12000 synthetic crystals", "model": "A-1"}
+    },
+    {
+      "node_id": "N03",
+      "label": "formation energy",
+      "type": "metric",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A01",
+      "quote": "predicting formation energy"
+    },
+    {
+      "node_id": "N04",
+      "label": "MatSyn-A",
+      "type": "dataset",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A01",
+      "quote": "MatSyn-A dataset"
+    },
+    {
+      "node_id": "N05",
+      "label": "12000 synthetic crystals",
+      "type": "sample",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A02",
+      "quote": "trained on 12000 synthetic crystals"
+    },
+    {
+      "node_id": "N06",
+      "label": "model instance A-1",
+      "type": "model",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A02",
+      "quote": "model instance A-1"
+    },
+    {
+      "node_id": "N07",
+      "label": "0.21 eV MAE",
+      "type": "value",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A03",
+      "quote": "achieved 0.21 eV MAE"
+    },
+    {
+      "node_id": "N08",
+      "label": "0.35 eV MAE baseline",
+      "type": "value",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A03",
+      "quote": "baseline 0.35 eV"
+    },
+    {
+      "node_id": "N09",
+      "label": "SN predicts formation energy accurately on MatSyn-A",
+      "type": "conclusion",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A04",
+      "quote": "predicts formation energy accurately",
+      "derived_from": ["N07"],
+      "evidence_strength": "author_interpretation"
+    },
+    {
+      "node_id": "N10",
+      "label": "SpectraNet",
+      "type": "method",
+      "source_id": "SRC-B",
+      "paragraph_id": "para-B01",
+      "quote": "SpectraNet to the MatSyn-B thin-film dataset",
+      "identity": {"dataset": "MatSyn-B", "sample": "800 thin-film samples", "model": "B-2"},
+      "note": "同名方法，但数据集/样品/模型实例与 N01 不同，标 distinct"
+    },
+    {
+      "node_id": "N11",
+      "label": "MatSyn-B",
+      "type": "dataset",
+      "source_id": "SRC-B",
+      "paragraph_id": "para-B01",
+      "quote": "MatSyn-B thin-film dataset"
+    },
+    {
+      "node_id": "N12",
+      "label": "800 samples",
+      "type": "sample",
+      "source_id": "SRC-B",
+      "paragraph_id": "para-B02",
+      "quote": "using 800 samples"
+    },
+    {
+      "node_id": "N13",
+      "label": "model instance B-2",
+      "type": "model",
+      "source_id": "SRC-B",
+      "paragraph_id": "para-B01",
+      "quote": "model instance B-2"
+    },
+    {
+      "node_id": "N14",
+      "label": "0.44 eV MAE",
+      "type": "value",
+      "source_id": "SRC-B",
+      "paragraph_id": "para-B02",
+      "quote": "obtained 0.44 eV MAE"
+    },
+    {
+      "node_id": "N15",
+      "label": "0.40 eV MAE baseline",
+      "type": "value",
+      "source_id": "SRC-B",
+      "paragraph_id": "para-B03",
+      "quote": "baseline achieved 0.40 eV MAE"
+    },
+    {
+      "node_id": "N16",
+      "label": "SpectraNet did not outperform the baseline on MatSyn-B",
+      "type": "conclusion",
+      "source_id": "SRC-B",
+      "paragraph_id": "para-B03",
+      "quote": "did not outperform the baseline on MatSyn-B",
+      "derived_from": ["N14", "N15"],
+      "evidence_strength": "direct_statement"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "E01",
+      "subject": "N01",
+      "relation": "USES",
+      "object": "N04",
+      "direction": "forward",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A01",
+      "quote": "on the MatSyn-A dataset",
+      "evidence_type": "direct_statement",
+      "condition": "第一篇 MatSyn-A 数据集"
+    },
+    {
+      "edge_id": "E02",
+      "subject": "N01",
+      "relation": "USES",
+      "object": "N05",
+      "direction": "forward",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A02",
+      "quote": "was trained on 12000 synthetic crystals",
+      "evidence_type": "direct_statement",
+      "condition": "第一篇训练样本"
+    },
+    {
+      "edge_id": "E03",
+      "subject": "N01",
+      "relation": "OUTPERFORMS",
+      "object": "N08",
+      "direction": "forward",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A03",
+      "quote": "outperforming the baseline 0.35 eV",
+      "evidence_type": "measured_value",
+      "condition": "第一篇 MatSyn-A，0.21 eV MAE vs 0.35 eV"
+    },
+    {
+      "edge_id": "E04",
+      "subject": "N07",
+      "relation": "SUPPORTS",
+      "object": "N09",
+      "direction": "forward",
+      "source_id": "SRC-A",
+      "paragraph_id": "para-A04",
+      "quote": "These results indicate",
+      "evidence_type": "author_interpretation",
+      "condition": "作者由结果推出的结论"
+    },
+    {
+      "edge_id": "E05",
+      "subject": "N10",
+      "relation": "USES",
+      "object": "N11",
+      "direction": "forward",
+      "source_id": "SRC-B",
+      "paragraph_id": "para-B01",
+      "quote": "to the MatSyn-B thin-film dataset",
+      "evidence_type": "direct_statement",
+      "condition": "第二篇 MatSyn-B 数据集"
+    },
+    {
+      "edge_id": "E06",
+      "subject": "N10",
+      "relation": "COMPARES",
+      "object": "N15",
+      "direction": "forward",
+      "source_id": "SRC-B",
+      "paragraph_id": "para-B03",
+      "quote": "did not outperform the baseline on MatSyn-B",
+      "evidence_type": "measured_value",
+      "condition": "第二篇 0.44 eV vs 0.40 eV，未优于"
+    }
+  ],
+  "merge_decisions": [
+    {
+      "decision": "merged",
+      "node_ids": ["N02", "N01"],
+      "kind": "full_abbrev",
+      "basis": "SN 是同段内 SpectraNet 的缩写，指同一对象",
+      "evidence": {"source_id": "SRC-A", "paragraph_id": "para-A01", "quote": "SpectraNet (SN)"}
+    },
+    {
+      "decision": "distinct",
+      "node_ids": ["N01", "N10"],
+      "reason": "两篇同名方法，但数据集、样品与模型实例均不同，不得强制合并",
+      "differing_keys": ["dataset", "sample", "model"]
+    },
+    {
+      "decision": "candidate_rejected",
+      "node_ids": ["N04", "N11"],
+      "reason": "MatSyn-A 与 MatSyn-B 名称相近但来源不同，材料未声明同一对象，保留为两个节点"
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q1",
+      "question": "两篇论文分别用什么方法、在哪个数据集上报告了什么 MAE？",
+      "status": "success",
+      "answer": "SRC-A: SpectraNet 在 MatSyn-A 上报告 0.21 eV MAE；SRC-B: SpectraNet 在 MatSyn-B 上报告 0.44 eV MAE。两者分属不同来源。",
+      "result_nodes": ["N01", "N04", "N07", "N10", "N11", "N14"],
+      "result_edges": ["E01", "E05"],
+      "evidence": [
+        {"source_id": "SRC-A", "paragraph_id": "para-A03", "quote": "achieved 0.21 eV MAE"},
+        {"source_id": "SRC-B", "paragraph_id": "para-B02", "quote": "obtained 0.44 eV MAE"}
+      ]
+    },
+    {
+      "query_id": "Q2",
+      "question": "SpectraNet 是否在两篇论文中都优于 baseline？",
+      "status": "success",
+      "answer": "SRC-A 中优于（0.21 vs 0.35 eV）；SRC-B 中未优于（0.44 vs 0.40 eV）。两条结论不合并为跨篇结论。",
+      "result_nodes": ["N07", "N08", "N14", "N15"],
+      "result_edges": ["E03", "E06"],
+      "evidence": [
+        {"source_id": "SRC-A", "paragraph_id": "para-A03", "quote": "outperforming the baseline 0.35 eV"},
+        {"source_id": "SRC-B", "paragraph_id": "para-B03", "quote": "did not outperform the baseline on MatSyn-B"}
+      ]
+    },
+    {
+      "query_id": "Q3",
+      "question": "两篇论文是否使用同一物理样品或数据集？",
+      "status": "no_result",
+      "answer": "无法确定",
+      "result_nodes": [],
+      "result_edges": [],
+      "evidence": [],
+      "note": "材料只报告各自的数据集与样品，未声明共享；同名方法不构成同一对象的证据。"
+    },
+    {
+      "query_id": "Q4",
+      "question": "缩写 SN 指什么？",
+      "status": "success",
+      "answer": "SN 是 SRC-A 中 SpectraNet 的缩写，已按 full_abbrev 合并到 N01。",
+      "result_nodes": ["N01", "N02"],
+      "result_edges": [],
+      "evidence": [
+        {"source_id": "SRC-A", "paragraph_id": "para-A01", "quote": "SpectraNet (SN)"}
+      ]
+    }
+  ],
+  "incremental_update": {
+    "base_source_id": "SRC-A",
+    "added_source_id": "SRC-B",
+    "preserved_node_ids": ["N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08", "N09"],
+    "numbering_policy": "既有 N01-N09 编号不变，第二篇新增节点从 N10 起编号",
+    "records": [
+      {"action": "added", "node_ids": ["N10", "N11", "N12", "N13", "N14", "N15", "N16"], "reason": "新增 SRC-B 的实体与结论"},
+      {"action": "distinct", "node_ids": ["N01", "N10"], "reason": "同名方法但数据集/样品/模型不同，不合并"},
+      {"action": "conflict", "node_ids": ["N09", "N16"], "reason": "两篇结论方向不同，仅并列展示，不合成跨篇结论"},
+      {"action": "unchanged", "node_ids": ["N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08", "N09"], "reason": "第一篇既有节点编号与证据保持不变"}
+    ]
+  },
+  "uncertainty": [
+    {"item": "跨篇是否共享样品", "reason": "两篇材料未报告共享关系", "value": null},
+    {"item": "第二篇是否优于 baseline", "reason": "材料明确报告未优于，结论 N16 仅限 SRC-B，不外推到 SRC-A"}
+  ],
+  "changes": [],
+  "_warning": "EXAMPLE-ONLY 合成示例，严禁作为正式案例或提交材料"
+}

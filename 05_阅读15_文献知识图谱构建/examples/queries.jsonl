@@ -1,0 +1,4 @@
+{"query_id":"Q1","status":"EXAMPLE-ONLY","question":"两篇论文分别用什么方法、在哪个数据集上报告了什么 MAE？","expected_result_nodes":["N01","N04","N07","N10","N11","N14"],"expected_result_edges":["E01","E05"],"note":"合成查询模板，严禁提交"}
+{"query_id":"Q2","status":"EXAMPLE-ONLY","question":"SpectraNet 是否在两篇论文中都优于 baseline？","expected_result_nodes":["N07","N08","N14","N15"],"expected_result_edges":["E03","E06"],"note":"合成查询模板，严禁提交"}
+{"query_id":"Q3","status":"EXAMPLE-ONLY","question":"两篇论文是否使用同一物理样品或数据集？","expected_result_nodes":[],"expected_result_edges":[],"expected_answer":"无法确定","note":"合成查询模板，严禁提交"}
+{"query_id":"Q4","status":"EXAMPLE-ONLY","question":"缩写 SN 指什么？","expected_result_nodes":["N01","N02"],"expected_result_edges":[],"note":"合成查询模板，严禁提交"}

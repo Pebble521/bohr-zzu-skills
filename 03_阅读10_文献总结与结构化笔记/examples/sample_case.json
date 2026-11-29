@@ -1,0 +1,51 @@
+{
+  "_warning": "SYNTHETIC EXAMPLE — 合成示例，仅供演示接口，严禁作为正式案例结果提交",
+  "case_id": "SYNTHETIC-EXAMPLE-DO-NOT-SUBMIT",
+  "task": {
+    "instruction": "读取给定论文材料，按原章节顺序输出结构化笔记，保留研究问题、数据、方法条件、主要发现、局限和结论成立的前提条件，每条关键论断给出原文锚点。"
+  },
+  "output_contract": {
+    "required": [
+      "case_id", "input_id", "status", "paper_card", "section_notes",
+      "knowledge_points", "claims", "source_map", "uncertainty", "changes"
+    ]
+  },
+  "materials": [
+    {
+      "source_id": "paperA",
+      "label": "合成示例：某市县域住院费用研究",
+      "paragraphs": [
+        {
+          "paragraph_id": "p1",
+          "text": "摘要 本研究关注某市县域住院费用的时空异质性。研究收集2019至2024年县域层面的年度数据，采用时空变系数模型进行分析。"
+        },
+        {
+          "paragraph_id": "p2",
+          "text": "数据与方法 数据来自市级卫生健康统计年鉴，覆盖157个县。模型纳入8个解释变量。所有结果均在县域年度尺度上报告。"
+        },
+        {
+          "paragraph_id": "p3",
+          "text": "结果 县域间人均住院费用差异明显。模型估计显示部分系数存在显著时空变化。上述结论以所用统计口径为准。"
+        },
+        {
+          "paragraph_id": "p4",
+          "text": "讨论与局限 本研究未纳入个体层面费用数据，因此不能解释县内差异。结论适用于该市2019至2024年县域年度数据。"
+        }
+      ]
+    },
+    {
+      "source_id": "paperB",
+      "label": "合成示例：某省县域卫生资源配置研究",
+      "paragraphs": [
+        {
+          "paragraph_id": "q1",
+          "text": "摘要 本研究评估某省县域卫生资源配置公平性，使用2018至2023年面板数据与泰尔指数分解。"
+        },
+        {
+          "paragraph_id": "q2",
+          "text": "结果 县域间资源配置差异随时间缩小。该结论仅适用于该省样本，不能外推到个人医疗费用。"
+        }
+      ]
+    }
+  ]
+}

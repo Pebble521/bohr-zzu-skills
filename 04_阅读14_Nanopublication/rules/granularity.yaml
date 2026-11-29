@@ -1,0 +1,33 @@
+# 断言粒度判据
+# 用于 check_granularity.py；判据可客观判定，避免"我觉得够细了"。
+
+version: "1.0"
+
+# 出现这些连接词且连接两个独立事实，判 needs_split
+split_connectives:
+  en: [" and ", " but ", " however ", " whereas ", " while ", " moreover ", " furthermore ", " additionally "]
+  zh: ["并且", "而且", "但是", "然而", "同时", "此外", "以及"]
+
+# 因果/条件堆叠：一句话里出现两个及以上因果或条件标记，判 needs_split
+stack_markers:
+  en: ["because", "therefore", "thus", "since", "due to", "led to", "resulting in", "associated with"]
+  zh: ["因为", "因此", "由于", "导致", "从而", "与…相关"]
+
+# 判定参数
+thresholds:
+  max_assertion_chars: 160        # 超过此长度重点检查（不是硬错误）
+  max_distinct_numbers: 2         # 一条断言里不同数值端点超过 2 提示拆分
+  max_subjects: 1                 # 主体超过 1 判 needs_split
+  max_outcomes: 1                 # 结局/因变量超过 1 判 needs_split
+
+# 不应拆分的情况（复合本身就是一个不可分的事实）
+keep_whole_when:
+  - 单一统计估计与其置信区间/效应量（如 "HR 0.92, 95% CI 0.78-1.09"）
+  - 单一干预名称本身就是复合词（如 "hand hygiene plus alcohol rub"）
+  - 固定搭配或方法名中的连接词
+  - 主语为复数但指的是同一群体（如 "children and adolescents" 按一个人群处理时）
+
+# 判定输出
+flags:
+  needs_split: 至少一个拆分判据触发且不属于 keep_whole
+  overbroad: 原文有限定语（人群/时间/条件）但断言 qualifier 全为 null

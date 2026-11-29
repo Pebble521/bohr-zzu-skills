@@ -1,0 +1,48 @@
+# 交付前自检清单（14 项）
+# 全部通过后才能进入对照与提交。
+
+version: "1.0"
+
+checks:
+  - id: C01
+    item: case_id 与输入一致
+    how: "result.case_id == case.json 的 case_id"
+  - id: C02
+    item: output_contract 字段齐全
+    how: "按 case.json 的 output_contract.required 逐项核对"
+  - id: C03
+    item: 每个实质节点/边都有 source_id + paragraph_id + quote
+    how: "check_graph.py 证据绑定检查 error=0"
+  - id: C04
+    item: quote 能在对应段落原文中核到连续片段
+    how: "check_graph.py quote 锚点核对 error=0"
+  - id: C05
+    item: 位置只用材料真实 JATS paragraph_id
+    how: "无 p1 / 第1页 等自建页码定位，error=0"
+  - id: C06
+    item: 别名合并有 merge_basis
+    how: "canonical_id 跨节点必填 merge_basis，kind/来源/引文齐全"
+  - id: C07
+    item: 同名不同对象未被强制合并
+    how: "同名跨篇且 dataset/sample/model 不同者必须有 distinct 记录"
+  - id: C08
+    item: 跨篇条件/样本/数值未合成一个结论
+    how: "derived_from 与边端点不得跨 source_id"
+  - id: C09
+    item: 根 DOI/title/authors 只属第一篇
+    how: "非 primary 来源不得等于 root_metadata"
+  - id: C10
+    item: 关系类型/证据类型在受控词表内
+    how: "relation/evidence_type ∈ relation_vocab.yaml"
+  - id: C11
+    item: 共现/综述转述/推测未当直接证据
+    how: "forbidden_as_direct_evidence 不出现在边上"
+  - id: C12
+    item: 至少 3 个真实查询，无结果标无法确定
+    how: "queries 数量与字段检查，no_result.answer == 无法确定"
+  - id: C13
+    item: 增量更新保留既有编号并登记新增/合并/冲突
+    how: "preserved_node_ids 全存在，records 非空"
+  - id: C14
+    item: 合成示例数字未进入提交材料
+    how: "examples/ 全部 EXAMPLE-ONLY；README 实测数字标注合成不可提交"

@@ -1,0 +1,47 @@
+# 交付前自检清单（14 项）
+
+version: "1.0"
+
+checks:
+  - id: C01
+    item: case_id 与输入一致
+    how: "result.case_id == case.json 的 case_id"
+  - id: C02
+    item: output_contract 全部字段存在
+    how: "对照 case.json 声明的必填键逐个核对，官方字段优先"
+  - id: C03
+    item: 每条断言只判一件事
+    how: "check_granularity.py 无 needs_split 未处理项"
+  - id: C04
+    item: 限定条件保留
+    how: "原文有 qualifier 但断言全 null 的标 overbroad"
+  - id: C05
+    item: 证据是原文连续片段
+    how: "verify_result.py 核对 quote 在 anchor.text 中可匹配"
+  - id: C06
+    item: 证据最小充分
+    how: "证据长度/锚点长度 <= 0.6，过长标 non_minimal"
+  - id: C07
+    item: 数字/否定/方向一致
+    how: "verify_result.py 比对断言与证据的数值和否定信号"
+  - id: C08
+    item: 关系类型在受控词表内
+    how: "relation ∈ relation_vocab.yaml"
+  - id: C09
+    item: 来源链路完整
+    how: "source_ref 必填字段齐全；缺失已写 null 并进 uncertainty"
+  - id: C10
+    item: 无跨论文借证据
+    how: "多论文材料中断言的 anchor 必须属于其 source_ref 论文"
+  - id: C11
+    item: 未报告/冲突如实标注
+    how: "不把未报告写成事实；冲突两说并存"
+  - id: C12
+    item: 状态诚实
+    how: "非 success 有 status_reason 与人工接管位置"
+  - id: C13
+    item: 断言样例 >= 20 条
+    how: "assertions.jsonl 至少 20 行，标注为示例"
+  - id: C14
+    item: 合成数字未进提交材料
+    how: "README 与示例中明确标注 EXAMPLE-ONLY，不写入增益数字"

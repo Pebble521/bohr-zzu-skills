@@ -1,0 +1,17 @@
+version: "1.1"
+description: 保真候选与逐段复核口径
+candidate_extraction: scripts/inspect_case.py
+automatic_checks:
+  source_value_must_be_in_anchor: true
+  compare_numeric_token_counts: true
+  compare_numbered_bracket_citation_counts: true
+  compare_supported_number_unit_pairs: true
+  compare_formula_marks_and_figure_table_ids: true
+  changed_missing_unclear_require_note: true
+  undeclared_heuristic_candidate_is_warning: true
+manual_checks:
+  - 区间端点、不等号、统计量标签、单位与数值对应
+  - 公式上下标及图表题注、表头、行列标签和脚注
+  - 作者年份引文、编号与它支持的句子
+  - 比较对象、否定作用域、指代、因果方向、让步与限定语气
+  - 图像或 OCR 证据不足时标明片段、真实位置、原因与接管动作

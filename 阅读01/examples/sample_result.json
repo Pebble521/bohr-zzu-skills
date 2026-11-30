@@ -1,0 +1,346 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "sample-two-column-paper",
+  "status": "partial",
+  "status_reason": "示例含跨页续接与双栏，需人工确认续接处",
+  "source": {
+    "filename": "sample.pdf",
+    "page_count": 2,
+    "text_layer": "yes"
+  },
+  "layout": {
+    "column_mode": "double",
+    "detected_per_page": [
+      {
+        "page": 1,
+        "columns": 2
+      },
+      {
+        "page": 2,
+        "columns": 2
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "block_id": "p1b2",
+      "reading_order": 1,
+      "page": 1,
+      "bbox": [
+        150,
+        90,
+        462,
+        130
+      ],
+      "type": "title",
+      "text": "A Sample Study of Two-Column Layout",
+      "column": "full",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=1&block=p1b2",
+        "anchor_text": "A Sample Study of Two-Column L"
+      }
+    },
+    {
+      "block_id": "p1b3",
+      "reading_order": 2,
+      "page": 1,
+      "bbox": [
+        60,
+        150,
+        280,
+        172
+      ],
+      "type": "abstract",
+      "text": "Abstract: This paper demonstrates a two-column layout.",
+      "column": "full",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=1&block=p1b3",
+        "anchor_text": "Abstract: This paper demonstra"
+      }
+    },
+    {
+      "block_id": "p1b4",
+      "reading_order": 3,
+      "page": 1,
+      "bbox": [
+        60,
+        190,
+        280,
+        250
+      ],
+      "type": "paragraph",
+      "text": "Introduction. Background text in the left column first paragraph.",
+      "column": "left",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=1&block=p1b4",
+        "anchor_text": "Introduction. Background text "
+      }
+    },
+    {
+      "block_id": "p1b5",
+      "reading_order": 4,
+      "page": 1,
+      "bbox": [
+        60,
+        260,
+        280,
+        320
+      ],
+      "type": "paragraph",
+      "text": "Methods. We describe the method in the left column second paragraph.",
+      "column": "left",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=1&block=p1b5",
+        "anchor_text": "Methods. We describe the metho"
+      }
+    },
+    {
+      "block_id": "p1b6",
+      "reading_order": 5,
+      "page": 1,
+      "bbox": [
+        60,
+        330,
+        280,
+        390
+      ],
+      "type": "paragraph",
+      "text": "Results are shown in Table 1 with three rows of values.",
+      "column": "left",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=1&block=p1b6",
+        "anchor_text": "Results are shown in Table 1 w"
+      }
+    },
+    {
+      "block_id": "p1b10",
+      "reading_order": 6,
+      "page": 1,
+      "bbox": [
+        60,
+        410,
+        280,
+        430
+      ],
+      "type": "caption",
+      "text": "Figure 1: overall architecture.",
+      "column": "left",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=1&block=p1b10",
+        "anchor_text": "Figure 1: overall architecture"
+      }
+    },
+    {
+      "block_id": "p1b7",
+      "reading_order": 7,
+      "page": 1,
+      "bbox": [
+        332,
+        190,
+        552,
+        250
+      ],
+      "type": "paragraph",
+      "text": "Related work appears in the right column first paragraph.",
+      "column": "right",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=1&block=p1b7",
+        "anchor_text": "Related work appears in the ri"
+      }
+    },
+    {
+      "block_id": "p1b8",
+      "reading_order": 8,
+      "page": 1,
+      "bbox": [
+        332,
+        260,
+        552,
+        320
+      ],
+      "type": "paragraph",
+      "text": "More related work in the right column second paragraph.",
+      "column": "right",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=1&block=p1b8",
+        "anchor_text": "More related work in the right"
+      }
+    },
+    {
+      "block_id": "p1b9",
+      "reading_order": 9,
+      "page": 1,
+      "bbox": [
+        332,
+        330,
+        552,
+        390
+      ],
+      "type": "paragraph",
+      "text": "Discussion continues in the right column third paragraph and the finding",
+      "column": "right",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=1&block=p1b9",
+        "anchor_text": "Discussion continues in the ri"
+      }
+    },
+    {
+      "block_id": "p2b2",
+      "reading_order": 10,
+      "page": 2,
+      "bbox": [
+        60,
+        90,
+        280,
+        150
+      ],
+      "type": "paragraph",
+      "text": "The conclusion continues from the previous page without a period",
+      "column": "left",
+      "structure": {},
+      "unreadable": false,
+      "note": "承接上页末段（跨页续接，需人工确认）",
+      "evidence": {
+        "locator": "page=2&block=p2b2",
+        "anchor_text": "The conclusion continues from "
+      }
+    },
+    {
+      "block_id": "p2b3",
+      "reading_order": 11,
+      "page": 2,
+      "bbox": [
+        60,
+        160,
+        280,
+        220
+      ],
+      "type": "reference",
+      "text": "References and notes in the left column of page two.",
+      "column": "left",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=2&block=p2b3",
+        "anchor_text": "References and notes in the le"
+      }
+    },
+    {
+      "block_id": "p2b4",
+      "reading_order": 12,
+      "page": 2,
+      "bbox": [
+        332,
+        90,
+        552,
+        150
+      ],
+      "type": "paragraph",
+      "text": "Acknowledgements in the right column of page two.",
+      "column": "right",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=2&block=p2b4",
+        "anchor_text": "Acknowledgements in the right "
+      }
+    },
+    {
+      "block_id": "p2b5",
+      "reading_order": 13,
+      "page": 2,
+      "bbox": [
+        332,
+        160,
+        552,
+        220
+      ],
+      "type": "paragraph",
+      "text": "Appendix material in the right column of page two.",
+      "column": "right",
+      "structure": {},
+      "unreadable": false,
+      "note": "",
+      "evidence": {
+        "locator": "page=2&block=p2b5",
+        "anchor_text": "Appendix material in the right"
+      }
+    }
+  ],
+  "non_body": [
+    {
+      "page": 1,
+      "type": "header_footer",
+      "text": "Journal of Sample Studies, Vol. 1",
+      "reason": "页眉/页脚/页码，按规则不并入正文"
+    },
+    {
+      "page": 1,
+      "type": "header_footer",
+      "text": "Journal of Sample Studies, Vol. 1",
+      "reason": "页眉/页脚/页码，按规则不并入正文"
+    },
+    {
+      "page": 1,
+      "type": "header_footer",
+      "text": "1",
+      "reason": "页眉/页脚/页码，按规则不并入正文"
+    },
+    {
+      "page": 2,
+      "type": "header_footer",
+      "text": "Journal of Sample Studies, Vol. 1",
+      "reason": "页眉/页脚/页码，按规则不并入正文"
+    },
+    {
+      "page": 2,
+      "type": "header_footer",
+      "text": "Journal of Sample Studies, Vol. 1",
+      "reason": "页眉/页脚/页码，按规则不并入正文"
+    },
+    {
+      "page": 2,
+      "type": "header_footer",
+      "text": "2",
+      "reason": "页眉/页脚/页码，按规则不并入正文"
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "跨页续接",
+      "reason": "p1末段与p2首段疑似续接",
+      "action": "人工确认"
+    }
+  ],
+  "changes": [],
+  "_warning": "合成示例，严禁提交"
+}

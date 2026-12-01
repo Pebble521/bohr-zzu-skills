@@ -1,0 +1,68 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "sample-paper-01",
+  "translation_direction": "en-zh",
+  "status": "success",
+  "glossary": [
+    {"term": "Heart failure", "aliases": ["HF"], "translation": "心力衰竭", "anchor_id": "s1", "decision_basis": "领域惯例（心内科标准译名）", "source_id": "paperA"},
+    {"term": "readmission", "aliases": ["readmissions"], "translation": "再入院", "anchor_id": "s1", "decision_basis": "领域惯例", "source_id": "paperA"},
+    {"term": "care pathway", "aliases": [], "translation": "照护路径", "anchor_id": "s1", "decision_basis": "待人工确认", "source_id": "paperA"}
+  ],
+  "segments": [
+    {
+      "segment_id": "s1", "order": 1, "source_anchor": "s1", "source_id": "paperA",
+      "source_text": "Background: Heart failure (HF) remains a leading cause of hospitalization worldwide. In this study, we investigated whether a new care pathway reduced 30-day readmission in patients with HF.",
+      "translation": "背景：心力衰竭（HF）仍是全球住院的主要原因。本研究考察了一种新的照护路径是否能降低心力衰竭患者的30天再入院率。",
+      "terms_used": [
+        {"term": "Heart failure", "translation": "心力衰竭"},
+        {"term": "readmission", "translation": "再入院"},
+        {"term": "care pathway", "translation": "照护路径"}
+      ],
+      "translation_note": "HF 与全称统一译为心力衰竭；care pathway 待人工确认，暂译照护路径；30-day 作定语译为30天。",
+      "evidence": [{"anchor_id": "s1", "quote": "Heart failure (HF) remains a leading cause of hospitalization", "location": "paragraph_id=p1"}],
+      "untranslated": []
+    },
+    {
+      "segment_id": "s2", "order": 2, "source_anchor": "s2", "source_id": "paperA",
+      "source_text": "Methods: We analyzed 1,245 patients admitted between 2019 and 2022. The primary outcome was 30-day readmission. Results showed no significant difference between the two groups (HR 0.92, 95% CI 0.78-1.09).",
+      "translation": "方法：我们分析了2019年至2022年间入院的1,245例患者。主要结局为30天再入院。结果显示两组间差异无统计学意义（HR 0.92，95% CI 0.78-1.09）。",
+      "terms_used": [{"term": "readmission", "translation": "再入院"}],
+      "translation_note": "no significant difference 译为差异无统计学意义，保留否定方向；HR/CI 数值原样保留。",
+      "evidence": [{"anchor_id": "s2", "quote": "no significant difference between the two groups", "location": "paragraph_id=p2"}],
+      "untranslated": []
+    },
+    {
+      "segment_id": "s3", "order": 3, "source_anchor": "s3", "source_id": "paperA",
+      "source_text": "Conclusions: The intervention may reduce readmission, but the difference was not statistically significant. Larger trials are suggested before widespread implementation [7].",
+      "translation": "结论：该干预可能降低再入院率，但差异无统计学意义。在广泛推广前建议开展更大规模试验[7]。",
+      "terms_used": [{"term": "readmission", "translation": "再入院"}],
+      "translation_note": "may 译为可能，保留限定强度；not statistically significant 译为无统计学意义；引用标记[7]原样保留。",
+      "evidence": [{"anchor_id": "s3", "quote": "the difference was not statistically significant", "location": "paragraph_id=p3"}],
+      "untranslated": []
+    }
+  ],
+  "fidelity_check": [
+    {"kind": "number", "source_value": "30", "anchor_id": "s1", "status": "kept", "note": ""},
+    {"kind": "unit", "source_value": "day", "anchor_id": "s1", "status": "kept", "note": "30-day 译为 30 天"},
+    {"kind": "number", "source_value": "1,245", "anchor_id": "s2", "status": "kept", "note": ""},
+    {"kind": "number", "source_value": "2019", "anchor_id": "s2", "status": "kept", "note": ""},
+    {"kind": "number", "source_value": "2022", "anchor_id": "s2", "status": "kept", "note": ""},
+    {"kind": "number", "source_value": "30", "anchor_id": "s2", "status": "kept", "note": ""},
+    {"kind": "number", "source_value": "0.92", "anchor_id": "s2", "status": "kept", "note": ""},
+    {"kind": "number", "source_value": "95%", "anchor_id": "s2", "status": "kept", "note": ""},
+    {"kind": "number", "source_value": "0.78", "anchor_id": "s2", "status": "kept", "note": ""},
+    {"kind": "number", "source_value": "1.09", "anchor_id": "s2", "status": "kept", "note": ""},
+    {"kind": "unit", "source_value": "day", "anchor_id": "s2", "status": "kept", "note": "30-day 译为 30 天"},
+    {"kind": "negation", "source_value": "no", "anchor_id": "s2", "status": "kept", "note": ""},
+    {"kind": "negation", "source_value": "significant", "anchor_id": "s2", "status": "kept", "note": ""},
+    {"kind": "qualifier", "source_value": "may", "anchor_id": "s3", "status": "kept", "note": "保留可能性"},
+    {"kind": "qualifier", "source_value": "but", "anchor_id": "s3", "status": "kept", "note": "保留转折"},
+    {"kind": "citation", "source_value": "[7]", "anchor_id": "s3", "status": "kept", "note": ""},
+    {"kind": "negation", "source_value": "not", "anchor_id": "s3", "status": "kept", "note": ""},
+    {"kind": "negation", "source_value": "significant", "anchor_id": "s3", "status": "kept", "note": ""}
+  ],
+  "source_map": [{"source_id": "paperA", "label": "Sample heart failure study", "locator_type": "paragraph_id"}],
+  "uncertainty": [],
+  "changes": [],
+  "_warning": "本文件为合成示例，严禁作为正式案例或答案提交。"
+}

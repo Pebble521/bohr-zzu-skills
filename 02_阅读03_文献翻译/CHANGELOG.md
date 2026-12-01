@@ -1,54 +1,37 @@
-# 变更记录
+# 改动记录
 
-## v0.4.0（2026-12-01）对齐平台 result.json 契约 + agent-first 七步流程
+## 阅读10 题面复核修订（2026-11-29）
 
-- 新增 `scripts/main.py` 统一入口（`init/show/check/build/selfcheck`），`build` 无条件 finalize：
-  工作稿缺失/不完整也产出"完整但降级"的最小 result.json，任何异常恒 0 退出码。
-- result.json 改为 **16 字段信封 + 内部双语数据 + output_contract 原样回填**：
-  新增 `summary/artifacts/primary_result/evidence/sources/coverage/verification/pending_human/errors/degradations/runtime/output_contract`。
-- `inspect_case.py` 抽出 `build_inspection()`，`verify_result.py` 抽出 `run_checks()`，供 main.py 复用（单一锚点/校验口径）。
-- SKILL.md 重写为七步流程（盘点→切段→建术语表→逐段翻译→机械核验→只改 fail 段→无条件 finalize）；
-  明确"没有 quote 不锁定"、三种占位符语义（待补/未译/存疑）、状态由 coverage.rate 与 fail_count 驱动。
-- 明确 PDF 材料处理阶梯（平台文本工具→渲染→OCR→降级登记缺口）。
-- 更新 FIELD_DICT.md、README.md、rules/self_check.yaml、environment/resources.yaml。
+- 明确实际附件入口、原文章节笔记与正式输出合同，移除将开发对照混入正式案例的操作。
+- 支持 JATS、Markdown、文本和可选 PDF 抽取，保留原文位置并报告读不到的附件或页面。
+- 确认论文卡片、章节与论断的支撑证据，区分背景引文；核对定位、来源、状态及多篇卡片归属。
+- 支持分别校验内部工作结果和映射后的正式字段。
+
 
 ## 2026-11-29 十题统一核验
 
-- 复核冲突的保真记录，并在最小示例上验证新校验。
+- 复核章节顺序，并在最小示例上验证新校验。
 
 
-## v0.3.0（2026-11-29）
+## v0.3 — 2026-11-29
 
-- 冻结原文锚点范围，并在最终校验时验证范围指纹。
-- 生成语义复核队列，补充歧义术语首现标注及视觉文字清单操作。
-- 核对常见统计或公式关系中量、比较符与阈值的绑定。来源见 README。
+- 统一 README 与 CHANGELOG 的版本号；修正 README 重复的 `## 6` 章节编号。
+- 字段字典与 SKILL.md 补充 evidence 的 `reason` 字段，明确 `strength=inferred` 时必填，与 `verify_result.py` 的检查一致。
+- SKILL.md 补充随附脚本的路径解析说明，避免运行目录与技能目录不一致时找不到脚本。
 
-## v0.2.0（2026-11-29）
+## v0.2 — 2026-11-29
 
-- 增加段落全文、输入顺序、本段连续短引和实际定位检查。
-- 共享术语与别名校验器，检查锁定译名在每个对应译文中的使用。
-- 直接比较译文中的数字、方括号引文、常见数值单位对、公式符号与图表编号，区分脚本检查与逐句复核。
-- 缩短正式运行流程，支持按任务范围整理外部材料并保存部分结果。
-- 开发对照使用同一锚点和公共术语表，漏译、缺证据计入分母，零分母记为未测。
+- 补充 JATS 章节锚点、非 IMRaD 论文和带 OCR 文字层扫描件的处理方式。
+- 提醒记录统计口径与结论适用条件，区分描述性比较、模型估计与作者解释。
+- 证据校验与比较脚本使用来源和锚点共同定位，完整匹配连续短引。比较时，漏引和无法定位的短引也计入分母。
 
-## v0.1.0（2026-11-29）
+## v0.1 — 2026-11-26
 
-初始骨架，由楷楷搭建。状态：**已搭好、脚本跑通、尚未用真实论文做增益验证**。
-
-- 建立 `SKILL.md`：YAML frontmatter、9 条硬规则、5 步工作流、输出 schema、异常处理表、预算约束。
-- 明确聚焦方向：术语锁定 + 段落级双语对照 + 保真核验 + 译法依据，四个关注点全覆盖。
-- 建立 `FIELD_DICT.md`：字段字典与判定口径。
-- 建立 `rules/`：术语锁定、保真核对、交付前 13 项自检。
-- 建立 `scripts/`：
-  - `inspect_case.py`：递归识别文本段落，抽锚点、候选术语、保真项候选；优先稳定 ID，禁造页码。
-  - `build_glossary.py`：术语唯一性、译名唯一性、锚点可核、别名映射校验。
-  - `verify_result.py`：段号对齐（漏段/重段/错序）、证据引文、术语一致、保真处理、未译标注、状态诚实。
-  - `compare.py`：从两个结果文件真算五项指标，生成对照表。
-- 建立 `examples/`：合成 case/task/glossary/result/baseline/bilingual，全部标注严禁提交。
-- 建立 `README.md`、`environment/resources.yaml`、`GITHUB_URL.txt`（占位，待填真实链接）。
-
-### 待完成（真实工作，非文档活）
-1. 用 3 篇真实论文跑 baseline vs Skill 对照，拿到真数字。
-2. 根据真实输入微调脚本的段号/字段解析规则。
-3. 建 GitHub 公开仓库并填 `GITHUB_URL.txt`。
-4. 按 rubric 逐项自查补分，预检后提交。
+- 建立可运行骨架：SKILL.md、字段字典、规则、三个脚本、合成示例、README。
+- 依据官方题面确定五维评分骨架与 3 案例 × 3 重复的评测方式。
+- 设计决策：不臆造隐藏 case schema，采用递归容错解析 + 官方 output_contract 优先。
+- 设计决策：证据 quote 做可核校验，锚点不可用 synthetic 冒充原文 ID。
+- 设计决策：跨文献不合并，前提字段从局限中单列。
+- 待办：拿到真实 case.json 后调整 `inspect_case.py` 的材料识别规则并补记录。
+- 待办：用 3 篇真实公共卫生论文跑基线对照，替换合成示例的增益数字。
+- 待办：GitHub 仓库公开后填写 `GITHUB_URL.txt`。

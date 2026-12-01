@@ -1,4 +1,4 @@
-https://github.com/Pebble521/bohr-zzu-skills/tree/main/02_阅读03_文献翻译
+https://github.com/Pebble521/bohr-zzu-skills/tree/main/03_阅读10_文献总结与结构化笔记
 SKILL.md
 
 # 说明：

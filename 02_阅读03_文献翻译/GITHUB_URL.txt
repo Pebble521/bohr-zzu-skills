@@ -1,4 +1,7 @@
-PLACEHOLDER_REPLACE_WITH_REAL_GITHUB_URL
-# 第一行：填作品所在的 GitHub 公开链接（评审无需登录即可打开）
-# 第二行（可选）：本次提交目录中的相对文件路径
-# 提交前必须用未登录浏览器窗口打开链接确认可见，否则 +5 分记为 0
+https://github.com/Pebble521/bohr-zzu-skills/tree/main/02_阅读03_文献翻译
+SKILL.md
+
+# 说明：
+# 第一行 = 本题作品在本仓库中的目录链接（已验证仓库为 Public）。
+# 第二行 = 评审优先查看的入口文件。
+# 提交到平台时，把第一行原样填入 GitHub 链接栏；不要填仓库首页。

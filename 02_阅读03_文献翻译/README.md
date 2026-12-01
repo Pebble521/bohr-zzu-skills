@@ -1,24 +1,22 @@
 # 证据锁定式文献翻译（evidence-locked-bilingual-translation）
 
-面向玻尔高校挑战赛「阅读03｜文献翻译」（题目 ID `product-arena-01-5a9928c1`）的 Skill 作品。
+面向玻尔挑战赛「阅读03｜文献翻译」（题目 ID `product-arena-01-5a9928c1`）的 Skill 作品。
 
 ## 1. 它解决什么
 
-真实科研论文翻译的四个高频失分点，且每个都用脚本变成可核验动作：
+真实科研论文翻译的四个高频失分点，每个都落到脚本可核验动作：
 
-- **术语稳**：术语表全篇锁定，脚本反查同一术语是否出现第二个译名；
-- **段落全**：段号与原文锚点一一对应，脚本判漏段、重段、错序；
-- **关系准**：数字、单位、公式、引用、否定、限定词抽成保真项逐项核对；
-- **可核验**：每段带原文定位、证据引文与译法依据，译不准的明确标注。
-
-翻译交付保留原文、译文、证据位置和未决问题。
+- **术语稳**：术语表全篇锁定（10–40 条），脚本回扫同一术语是否出现第二个译名；
+- **段落全**：段号与原文锚点一一对应，脚本判漏段、重段、错序、跨页错位；
+- **关系准**：数字、单位、公式、引用、否定、限定词抽成保真项逐项核对，否定范围与限定强度不变；
+- **可核验**：每段带原文定位、逐字 quote 与译法依据，译不准的明确标注。
 
 ## 2. 目录结构
 
 ```
-阅读03_文献翻译/
-├── SKILL.md                    技能本体（YAML frontmatter + 硬规则 + 工作流 + 输出 schema）
-├── FIELD_DICT.md               字段字典（必填性、类型、判定口径）
+02_阅读03_文献翻译/
+├── SKILL.md                    技能本体（7 步流程 + 硬规则 + 输出 schema + 异常表）
+├── FIELD_DICT.md               字段字典（16 字段信封 + 内部双语数据 + 契约回填）
 ├── README.md                   本文件
 ├── CHANGELOG.md                版本记录
 ├── GITHUB_URL.txt              GitHub 公开链接（+5 分，须填真实链接）
@@ -27,19 +25,14 @@
 ├── rules/
 │   ├── terminology.yaml        术语锁定规则
 │   ├── fidelity.yaml           保真抽取与核对规则
-│   └── self_check.yaml         交付前 13 项自检
+│   └── self_check.yaml         交付前自检
 ├── scripts/
-│   ├── inspect_case.py         Step 0 摸底：抽锚点、候选术语、保真项
-│   ├── build_glossary.py       Step 1 术语表自检
-│   ├── verify_result.py        Step 3 结构与可核验性校验（核心）
-│   └── compare.py              Step 4 公平对照表
+│   ├── main.py                 统一入口（init/show/check/build/selfcheck）
+│   ├── inspect_case.py         Step 1 摸底：抽锚点、候选术语、保真项
+│   ├── build_glossary.py       Step 3 术语表自检
+│   ├── verify_result.py        Step 5 机械核验（核心）
+│   └── compare.py              开发对照：真算五项指标
 └── examples/                   合成示例（严禁提交为正式答案）
-    ├── sample_case.json
-    ├── sample_task.md
-    ├── sample_glossary.json
-    ├── sample_result.json
-    ├── baseline_result.json
-    └── sample_bilingual.md
 ```
 
 ## 3. 依赖与安装
@@ -49,91 +42,104 @@
 
 ## 4. 输入要求
 
-- 官方输入：`/input/case.json` 与 `task.md`。资源入口 `environment/resources.yaml`。
-- **以实际读到的文件为准，不根据领域标签假设内容**。
-- 材料可能是 PDF 抽取文本、JATS/XML、Markdown 或纯 JSON 字段。脚本递归识别文本段落。
-- `s1..sn` 是本次运行内部锚点键。稳定的段号、区块 ID 或物理页位置留在 `locator`，缺定位的锚点标 `synthetic: true`。
+- 官方输入：`/input/case.json` + `/input/task.md`。材料可能内嵌正文，也可能是 `/input/` 下的 PDF/TXT/DOCX/HTML（PDF 无预抽取答案层）。
+- **以实际读到的文件为准，不根据领域标签假设内容**；材料为 PDF 时优先平台 PDF 文本/渲染/OCR 工具，失败再降级。
+- `s1..sn` 是本次运行内部锚点键；材料自带的稳定段号、区块 ID、页码留在 `locator`，缺定位的锚点标 `synthetic: true`，**不造页码**。
 
 ## 5. 调用步骤（端到端）
 
 ```bash
-# Step 0 摸底：解析输入，产出锚点与候选
-python scripts/inspect_case.py --case /input/case.json --out /app/work
-# 结果：/app/work/{anchors.json, candidates.json, manifest.md}
-
-# Step 1 建术语表：人工/Agent 读 candidates.json 写 glossary.json，然后自检
-python scripts/build_glossary.py --glossary /app/work/glossary.json \
-    --anchors /app/work/anchors.json --out /app/work/glossary_check.json
-
-# Step 2 逐段翻译：Agent 按 anchors.json 顺序翻译，写 /app/output/result.json
-#       先存一份部分结果，再逐段补齐
-
-# Step 3 校验：结构与可核验性
-python scripts/verify_result.py --result /app/output/result.json \
-    --anchors /app/work/anchors.json --case /input/case.json \
-    --out /app/output/verification.json
-# errors 非空必须修正；verdict=PASS 才允许标 status=success
-
-# 开发对照：有两组同条件实跑结果时生成对照表
-python scripts/compare.py --baseline /app/work/baseline.json \
-    --skill /app/output/result.json --anchors /app/work/anchors.json --glossary /app/work/shared_glossary.json \
-    --out /app/output/comparison.md
+# 本地开发用相对路径 scripts/；评测环境固定为 /skills/weekly-skill/scripts/main.py
+python3 scripts/main.py init       # 1) 盘点：产出锚点/候选/manifest，先写 partial result.json
+python3 scripts/main.py show       # 2) 打印带 locator 的原文锚点
+# 3) 你读材料：建术语表 /app/work/glossary.json；逐段翻译写 /app/work/draft.json
+python3 scripts/main.py check      # 4) 机械校验
+# 5) 只改 errors 指向的段
+python3 scripts/main.py build      # 6) 无条件 finalize
+python3 scripts/main.py selfcheck  # 7) 复检（不重做）
 ```
+
+路径可用环境变量覆盖：`INPUT_DIR` / `WORK_DIR` / `OUTPUT_DIR`（评测时直接走默认）。
+
+产出：`/app/output/result.json`（16 字段信封 + 双语数据 + 契约回填）、`translation.md`（段落级双语对照）、`glossary.csv`（术语表）。
 
 ## 6. 关键约定
 
-### 术语表格式
-```json
-{"term": "原文术语", "aliases": ["缩写/复数"], "translation": "唯一译名",
- "anchor_id": "s1", "decision_basis": "领域惯例|待人工确认", "source_id": "paperA"}
+- **术语表格式**：`{term, aliases[], translation, anchor_id, decision_basis, source_id}`；全称与缩写合并一条，同一译名；**没有逐字 quote 不锁定**。
+- **段号约定**：`segments[*].order` 从 1 起严格递增；`source_anchor` 与原文锚点一一对应，覆盖一次且仅一次。
+- **占位符语义**：`〔待补:…〕` 未做 / `〔未译:…〕` 工具无法处理 / `〔存疑:…〕` 已译不确信。
+- **状态判定**：`coverage.rate == 1.0` 且 `fail_count == 0` 才允许 `success`；有缺口写 `partial` 并说明。
+- **保真项类型**：`number`/`unit`/`formula`/`citation`/`negation`/`qualifier`/`figure_table`；`changed/missing/unclear` 必须写 `note`。
+
+## 7. 提交前自测（eval 等价）
+
+评测环境固定：输入 `/input`、工作 `/app/work`、产物 `/app/output`。本地若用"相对路径 + 当前目录"试跑会掩盖路径假设、契约回填、超时分支三类 bug。自测必须按同名路径造环境：
+
+```bash
+# 在隔离目录内建 /input、/app/work、/app/output（或设 INPUT_DIR/WORK_DIR/OUTPUT_DIR 指向同名结构）
+mkdir -p input work output
+cp examples/sample_case.json input/case.json
+cp examples/sample_task.md input/task.md
+python3 scripts/main.py init    # 应有 partial result.json + anchors.json + manifest.md
+python3 scripts/main.py show
+# 写一份 draft.json（可用 examples/sample_result.json 去掉 _warning）
+python3 scripts/main.py check   # 应 PASS
+python3 scripts/main.py build   # 应产出 result.json + translation.md + glossary.csv
+python3 scripts/main.py selfcheck  # 应 PASS
 ```
-- 术语和别名各自只能指向一条主词条。存在同形异义时，选择可区分的展开词。
-- 缩写与全称放进 `aliases` 绑定同一译名。
-- `decision_basis` 写明用户术语表、定义、领域惯例或暂定理由，并在 `uncertainty` 记录需确认的语义问题。
 
-### 段号约定
-- `segments[*].order` 从 1 起严格递增，不跳号。
-- `source_anchor` 与原文锚点一一对应，覆盖一次且仅一次。
-- 重段、错序会报错；有漏段的结果须标部分完成并说明缺口。
+坏输入三连测（每种都要 exit 0 且有合法 result.json）：
 
-### 未译标注规则
-译不准、图片公式、扫描模糊、语言混杂的部分写 `untranslated`：`token` + `reason` + `action`（人工确认/需要OCR/需要原文），禁止按上下文猜数值。
+```bash
+# 1) 空 input：无 case.json
+# 2) 坏 JSON：case.json 内容非法
+# 3) 缺材料：case.json 存在但 material 引用不存在的 PDF
+python3 scripts/main.py init    # 应产出 status=refused 或 partial 的合法 result.json
+```
 
-### 保真项类型
-`number` / `unit` / `formula` / `citation` / `negation` / `qualifier` / `figure_table`。标 `changed/missing/unclear` 必须写 note。
+同一输入跑两次，产物结构一致（不依赖时间/随机/机器差异）。
 
-## 7. 输出
+## 8. 开发对照（使用增益证据）
 
-`/app/output/result.json` 必含 `case_id` 及官方 `output_contract` 的全部字段（做映射，不删官方字段）。建议另交 `bilingual.md`、`glossary.json`、`verification.json`、`change_log.md`。字段定义见 `FIELD_DICT.md`。
+`scripts/compare.py` 从两个同条件 result.json **真算**五项指标，不手写数字：
 
-## 8. 限制
+```bash
+python3 scripts/compare.py --baseline <基础Agent.json> --skill <加载Skill.json> \
+    --anchors /app/work/anchors.json --glossary /app/work/shared_glossary.json \
+    --out /app/output/comparison.md
+```
 
-- 数字与单位检查覆盖常见书写形式；逐句复查段内遗漏、公式结构、未覆盖的单位、条件和指代。
-- 候选术语与保真项由正则抽取，会有噪声；需人工/Agent 判断哪些是真术语、哪些要保留。
-- 图片中的公式与表格无法读取时，只能标未译，不能推断数值。
-- 隐藏案例的 `case.json` 具体字段未公开，脚本递归容错识别；拿到真实输入后可能需要微调解析规则。
+指标：锁定术语覆盖率、段落完整率、保真处理率、证据可核率、未译标注率、可机械核对项段落通过率。
+
+**公平对照口径**：baseline 与 skill 使用同一文献、同一公共术语表、同一锚点集合、同一预算；机器指标同条件实测，逐句准确性由人工盲评核对原文并记录耗时。零分母记为未测。
 
 ## 9. 自测论文怎么选（真实增益验证用）
 
-以三种不同输入排版或语言难点做开发自测：
+以三种不同输入排版/语言难点做开发自测：
 
-1. 你自己的领域论文（卫生政策/住院费用类）——你一眼能看出术语与数字对错；
+1. 你自己的领域论文——一眼能看出术语与数字对错；
 2. 一篇结构规整的英文 IMRaD 论文——考章节对齐与英文术语抽取；
 3. 一篇含表格、公式、引用编号密集或排版不规整的论文——考保真核验与异常处理。
 
-**红线**：这 3 篇不随作品提交（题面明确无须另交测试案例）；自测产出的 `result.json` 不能当作品交；合成示例里的数字一个都不能搬进正式材料。基础 Agent 和 Skill 使用同一组论文、冻结的公共术语表、输入锚点与预算。比较报告的保真处理率衡量登记覆盖，人工盲评检查公式与句义并记录耗时。零分母指标记为未测。
+**红线**：这 3 篇不随作品提交（题面明确无须另交测试案例）；自测产出的 `result.json` 不能当作品交；合成示例里的数字一个都不能搬进正式材料。
 
 ## 10. GitHub +5
 
-在 `GITHUB_URL.txt` 第一行写公开仓库/目录链接，第二行可选写本次提交目录中的相对路径。提交前用**未登录**的浏览器窗口打开确认可见。
-
+在 `GITHUB_URL.txt` 第一行填作品公开链接（https://github.com/Pebble521/bohr-zzu-skills/tree/main/02_阅读03_文献翻译）。提交前用未登录 GitHub 的浏览器窗口打开一次，确认能看到作品。评审无需登录即可打开且能找到本次提交的作品即得 5 分。
 
 ## 11. 本轮借鉴的公开 Skill
 
 | GitHub Skill | 本题采用的做法 |
 |---|---|
-| [translate-paper-zh](https://github.com/vittta/translate-paper-zh/blob/main/references/manifest.md) | 对原文覆盖清单做版本绑定；按任务范围补录正文抽取遗漏的视觉文字。这里把原文范围指纹接到现有段落锚点，使用标准库运行。 |
-| [academic-pdf-translation](https://github.com/ezra-y/academic-pdf-translation/blob/main/references/semantic-review.md) | 把否定、关联与因果、统计和量表等高风险句列为复核重点；译文和审阅意见分别记录。 |
-| [scholarly-agent-skills 的 Academic Paper Translation](https://github.com/hideshi/scholarly-agent-skills/blob/main/skills/en/academic-paper-translation/SKILL.md) | 在关键歧义术语首次出现时按需保留原词，在术语表记录该论文中的语境。 |
+| [translate-paper-zh](https://github.com/vittta/translate-paper-zh/blob/main/references/manifest.md) | 原文覆盖清单版本绑定；按任务范围补录正文抽取遗漏的视觉文字 |
+| [academic-pdf-translation](https://github.com/ezra-y/academic-pdf-translation/blob/main/references/semantic-review.md) | 否定、关联与因果、统计和量表等高风险句列为复核重点；译文和审阅意见分别记录 |
+| [scholarly-agent-skills 的 Academic Paper Translation](https://github.com/hideshi/scholarly-agent-skills/blob/main/skills/en/academic-paper-translation/SKILL.md) | 关键歧义术语首次出现按需保留原词，术语表记录该论文语境 |
 
-确认锚点范围后，向摸底命令添加 `--freeze-scope /app/work/anchors.sha256`。校验时用 `--scope-lock /app/work/anchors.sha256` 比对。同一份锚点可复跑，改动了范围要另建版本并重新回看原件。候选清单中的 `review_queue` 供风险句复核。
+确认锚点范围后，范围指纹由 `init` 写入 `anchors.sha256`；`check` 比对，防止翻译中锚点被改。候选清单的 `review_queue` 供风险句复核。
+
+## 12. 限制
+
+- 数字与单位检查覆盖常见书写形式；逐句复查段内遗漏、公式结构、未覆盖单位、条件与指代。
+- 候选术语与保真项由正则抽取会有噪声，需 Agent 判断哪些是真术语、哪些要保留。
+- 图片中的公式与表格无法读取时只能标未译，不能推断数值。
+- 隐藏案例 `case.json` 具体字段未公开，脚本递归容错识别；拿到真实输入后可能需要微调解析规则（脚本已按 `output_contract` 原样回填兜底）。

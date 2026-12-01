@@ -1,5 +1,17 @@
 # 变更记录
 
+## v0.4.0（2026-12-01）对齐平台 result.json 契约 + agent-first 七步流程
+
+- 新增 `scripts/main.py` 统一入口（`init/show/check/build/selfcheck`），`build` 无条件 finalize：
+  工作稿缺失/不完整也产出"完整但降级"的最小 result.json，任何异常恒 0 退出码。
+- result.json 改为 **16 字段信封 + 内部双语数据 + output_contract 原样回填**：
+  新增 `summary/artifacts/primary_result/evidence/sources/coverage/verification/pending_human/errors/degradations/runtime/output_contract`。
+- `inspect_case.py` 抽出 `build_inspection()`，`verify_result.py` 抽出 `run_checks()`，供 main.py 复用（单一锚点/校验口径）。
+- SKILL.md 重写为七步流程（盘点→切段→建术语表→逐段翻译→机械核验→只改 fail 段→无条件 finalize）；
+  明确"没有 quote 不锁定"、三种占位符语义（待补/未译/存疑）、状态由 coverage.rate 与 fail_count 驱动。
+- 明确 PDF 材料处理阶梯（平台文本工具→渲染→OCR→降级登记缺口）。
+- 更新 FIELD_DICT.md、README.md、rules/self_check.yaml、environment/resources.yaml。
+
 ## 2026-11-29 十题统一核验
 
 - 复核冲突的保真记录，并在最小示例上验证新校验。

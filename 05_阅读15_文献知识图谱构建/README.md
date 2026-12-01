@@ -12,6 +12,21 @@
 
 本题为**人工评审，无机器分数**；改 Skill 的依据必须来自本地对照闭环，文字自述不能替代实际运行。
 
+### 1.1 相对基础 Agent 的增量能力
+
+| 基础 Agent 常见失败 | 本 Skill 的落地位 |
+|---|---|
+| 节点/边缺证据或 quote 核不到原文 | `check_graph.py` 逐条核 `source_id + paragraph_id + quote` 连续片段 |
+| 自建 `p1`/`第1页` 当定位 | 位置口径只认材料真实 JATS ID；形似页码且不在锚点表才判自建 |
+| 同名不同对象被误合并 | `merge_basis` 必填且依据可核；跨来源只允许 `same_doi` 且 DOI 一致 |
+| 跨篇条件/样本/数值合成一个结论 | `derived_from` 与边端点单来源；根 DOI/title/authors 只属第一篇 |
+| 共现/综述转述/推测当直接证据 | `relation_vocab.yaml` 显式禁用四类非直接证据 |
+| 查询空结果硬编答案 | `no_result` 强制 `answer=无法确定`，可空证据并说明未报告项 |
+
+### 1.2 增益如何被验证
+
+`compare.py` 在同一案例、同一锚点表、同一任务说明下，对基础 Agent 与 Skill Agent 的两份结果逐项真算（证据三元组完整率、quote 可核率、位置口径合规率、别名合并引文可核率、跨篇隔离违规数、内核 error 数、查询带证据率），输出可直接复核的对照表；`verify_result.py --tamper-test` 用六类篡改回归证明内核不被绕过。主观质量（关系是否真正成立、合并是否恰当）不入机器分，留待人工盲评。
+
 ## 2. 目录结构
 
 ```
@@ -35,7 +50,7 @@
 │   ├── baseline_result.json  基础 Agent 失败模式示例
 │   └── queries.jsonl         合成查询模板
 ├── environment/resources.yaml
-├── GITHUB_URL.txt            占位符，提交前必须替换
+├── GITHUB_URL.txt            本题公开链接（已填）
 ├── CHANGELOG.md
 └── README.md
 ```
@@ -67,9 +82,9 @@ $PY "$D/scripts/compare.py" --baseline BASELINE.json --skill /app/output/result.
 
 ## 4. 关键约定
 
-1. **两篇独立论文**：`corpus-manifest.json` 列各 DOI/作者/来源哈希/许可证；`primary-material.json` 是第一篇，`secondary-material.json` 是新增第二篇；`material.json` 为汇总索引。
+1. **两篇独立论文**：`corpus-manifest.json` 列各 DOI/作者/来源哈希/许可证；`primary-material.json` 是第一篇，`secondary-material.json` 是新增第二篇；`material.json` 为汇总索引。脚本对 `corpus_manifest`/`corpus-manifest` 与 `primary_material`/`primary-material` 两种键名均兼容，段落正文字段兼容 `text`/`content`/`body`。
 2. **根归属**：根 DOI/title/authors 只属第一篇，以 `role=primary` 的 `source_id` 为准，不得套到第二篇。
-3. **位置口径**：只用材料真实 JATS `paragraph_id`；本包无 PDF 页码，禁止自建 `p1`/`第1页` 当定位。
+3. **位置口径**：只用材料真实 JATS `paragraph_id`；本包无 PDF 页码，禁止自建 `p1`/`第1页` 当定位。判据只对「不在材料真实锚点表中」的 ID 触发，材料真实 JATS ID 恰好形如 `p1` 时不误伤。
 4. **证据绑定**：每个实质节点/边都要 `source_id + paragraph_id + quote`，且 quote 能在对应段落原文中核到连续片段。
 5. **别名与同名**：合并须有 `merge_basis`（同 DOI / 全称缩写 / 作者自述同一对象）；同名但样品、模型实例或数据集不同，标 `distinct`，不强迫合并。
 6. **跨篇隔离**：不同 `source_id` 的条件、样本、数值不合成一个结论；同篇多种文件格式不算跨篇证据。
@@ -90,13 +105,13 @@ $PY "$D/scripts/compare.py" --baseline BASELINE.json --skill /app/output/result.
 - 结果校验：`PASS | errors=0 warnings=0`；节点 16、边 6、查询 4。
 - **六类篡改全部抓到（6/6）**：
   1. 节点/边缺 `source_id`/`paragraph_id`/`quote` → errors=7
-  2. 自建 `p1`/`第1页` 当定位 → errors=4
+  2. 自建 `p1`/`第1页` 当定位 → errors=2（判据只对不在材料真实锚点表中的 ID 触发；材料真实 JATS ID 形如 `p1` 不算自建）
   3. 同名不同对象被误合并 → errors=3（same_doi 依据不成立）
   4. 跨篇数值合成一个结论 → errors=1（derived_from 跨 SRC-A/SRC-B）
   5. quote 在锚点核不到 → errors=1
   6. 根 DOI 套到第二篇 → errors=3
-- 基线示例跑 `verify_result.py`：`FAIL | errors=16 warnings=1`，退出码 1（预期）。
-- `compare.py` 真算（**合成数字，不可提交**）：证据三元组完整率 71.4%→100.0%，quote 可核率 42.9%→100.0%，位置口径合规率 71.4%→100.0%，内核 error 数 16→0，跨篇隔离违规数 4→0，查询带证据率 0.0%→100.0%。
+- 基线示例跑 `verify_result.py`：`FAIL | errors=14 warnings=1`，退出码 1（预期）。
+- `compare.py` 真算（**合成数字，不可提交**）：证据三元组完整率 71.4%→100.0%，quote 可核率 42.9%→100.0%，位置口径合规率 71.4%→100.0%，内核 error 数 14→0，跨篇隔离违规数 4→0，查询带证据率 0.0%→100.0%。
 
 > 开发中修正：`compare.py` 的「别名合并引文可核率」最初只查 `merge_basis.kind` 与 quote 非空，未核引文是否在锚点；已改为核引文，并把表头改为「引文可核率」，避免把「依据语义成立」与「引文可核」混为一谈。
 
@@ -106,13 +121,13 @@ $PY "$D/scripts/compare.py" --baseline BASELINE.json --skill /app/output/result.
 - 官方隐藏 `case.json` 字段未公开，脚本对段落/来源结构做递归容错识别，真实结构可能需微调。
 - 不解析图像像素、补充附件与底层临床/实验数据，不推断其中数值。
 - 同名判定依赖 `identity`（dataset/sample/model/condition）；材料未给出时只能记为候选，不能断言同一对象。
-- `GITHUB_URL.txt` 仍为占位符。
+- 公开链接见 `GITHUB_URL.txt`；提交前用未登录浏览器确认可见（+5 分才有效）。
 
 ## 8. 待办（真活，不属于骨架）
 
 1. 用真实成对材料跑 baseline vs Skill 对照，真数字填增益表。
 2. 按官方 `case.json` 结构微调解析字段。
-3. 建 GitHub 公开仓库，替换 `GITHUB_URL.txt` 占位符（**+5 分**），用未登录浏览器验证可见。
+3. 用未登录浏览器确认 `GITHUB_URL.txt` 中的作品链接可见（+5 分才有效）。
 4. 按 rubric 逐项自查补分；改动写进 `CHANGELOG.md`。
 5. 提交前预检并显式 `--trace` 指向本次原生日志；不虚构分数。
 

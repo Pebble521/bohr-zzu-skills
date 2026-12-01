@@ -20,7 +20,7 @@ description: 把两篇独立科研论文的正文段落转成带原文证据的�
 
 - 输入为两篇**独立、真实、许可可再分发**的论文文本：`corpus-manifest.json` 列各 DOI/作者/来源哈希/许可证；`material.json` 是两篇正文段落的汇总索引；`primary-material.json` 为第一篇，`secondary-material.json` 为新增第二篇。
 - **根级 DOI / title / authors 属于第一篇**，不得套到第二篇；归属以 `corpus_manifest.role=primary` 的 `source_id` 为准。
-- 位置是组织方 **JATS 段落 ID**，不是 PDF 页码。本包**无 PDF 页码**，禁止把自建 `p1` / `第1页` 当定位。
+- 位置是组织方 **JATS 段落 ID**，不是 PDF 页码。本包**无 PDF 页码**，禁止把自建 `p1` / `第1页` 当定位；「自建」指该 ID 不在材料真实锚点表中，材料真实 JATS ID 恰好形如 `p1` 时不算自建。
 - 正文行内公式/上下标已线性化；原 `secondary-publisher.xml` 仅供核对。不提供图像像素、补充附件、底层临床或实验数据，**不推断其中数值**。
 - 同一篇的 JSON / Markdown / XML 多种文件格式**不算跨篇证据**。
 - 以实际读到的文件为准，不根据领域标签假设内容；材料缺失、源内冲突、未报告一律如实保留。
@@ -31,7 +31,7 @@ description: 把两篇独立科研论文的正文段落转成带原文证据的�
 |---|---|
 | R1 证据绑定 | 每个实质节点和每条边必须同时含 `source_id`、`paragraph_id`、`quote`；缺任一即 error。 |
 | R2 原文可核 | `quote` 经空白归一后须在对应段落原文中核到**连续片段**；不得拼接、不得改写。 |
-| R3 位置口径 | `paragraph_id` 只用材料真实 JATS ID；出现 `p1` / `第1页` 等自建页码一律 error。 |
+| R3 位置口径 | `paragraph_id` 只用材料真实 JATS ID；出现 `p1` / `第1页` 等自建页码一律 error。「自建」= 该 ID 不在材料真实锚点表中。 |
 | R4 别名合并 | 有 `canonical_id` 指向他人即构成合并，必须给 `merge_basis`（`same_doi` / `full_abbrev` / `author_stated_same_object`），且依据本身也要有来源与引文。跨来源合并只允许 `same_doi` 且 DOI 必须一致。 |
 | R5 同名冲突 | 同名节点来自不同 `source_id` 且 dataset/sample/model/condition 不同，必须标 `distinct` 并写入 `merge_decisions`；禁止用 `canonical_id` 或 `decision=merged` 强制合并。 |
 | R6 跨篇隔离 | 每个节点/边只属于一个 `source_id`；`derived_from` 与边端点不得跨来源；不同论文的条件、样本、数值不得合成一个结论节点或边。 |

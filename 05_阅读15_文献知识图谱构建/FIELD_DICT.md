@@ -103,7 +103,7 @@
 ## 判定口径
 
 - **证据绑定**：`source_id + paragraph_id + quote` 缺一即 error；quote 必须空白归一后可在段落原文中连续匹配。
-- **位置口径**：`p1`/`page 1`/`第1页` 等自建页码当定位即 error；锚点须来自材料真实 JATS ID。
+- **位置口径**：`p1`/`page 1`/`第1页` 等自建页码当定位即 error；锚点须来自材料真实 JATS ID。「自建」= 该 ID 不在材料真实锚点表中，材料真实 JATS ID 形如 `p1` 不算自建。
 - **别名合并**：`canonical_id` 指向他人而缺 `merge_basis`、`merge_basis` 缺字段或引文不可核、跨来源非 `same_doi` 或 DOI 不一致，均 error。
 - **同名冲突**：跨来源同名且 `identity` 不同须有 `distinct` 记录；被 `merged` 或 `canonical_id` 强并即 error。
 - **跨篇隔离**：节点/边单来源；`derived_from` 与边端点不跨来源；根元数据不得套到非 primary 来源。

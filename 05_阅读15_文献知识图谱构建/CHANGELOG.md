@@ -1,5 +1,13 @@
 # CHANGELOG｜阅读15 文献知识图谱构建
 
+## 2026-12-01 内核健壮性修订（评审优化）
+
+- 修正位置口径误伤：`check_graph.py` 仅在 `paragraph_id` **不在材料真实锚点表**时才判「自建页码」；材料真实 JATS ID 恰好形如 `p1` 不再被误报。
+- `check_graph.py` / `inspect_case.py` 段落正文字段兼容 `text`/`content`/`body`，`inspect_case.py` 兼容官方连字符键名 `corpus-manifest`/`primary-material`/`secondary-material` 与开发示例下划线键名。
+- `inspect_case.py` 根字段在顶层未声明时回退到 `corpus_manifest` 的 primary 来源条目。
+- README 新增「相对基础 Agent 的增量能力」与「增益如何被验证」小节，显式对应创新增益与使用增益评分点。
+- 重跑六类篡改回归仍 6/6；基线 `FAIL | errors=14 warnings=1`（原 16，因页码误伤去重后减少 2）。
+
 ## 2026-11-29 十题统一核验
 
 - 复核查询结果的证据，并在最小示例上验证新校验。
@@ -20,8 +28,8 @@
 - 摸底：7 个 JATS 锚点全部为真实 ID，来源 2，根归属 `SRC-A`，contract 10 键。
 - `check_graph.py` / `verify_result.py`：`PASS | errors=0 warnings=0`（16 节点 / 6 边 / 4 查询）。
 - `--tamper-test`：6 类篡改全部抓到（6/6）：缺证据三元组、自建页码、同名误合并、跨篇数值合成、quote 核不到、根 DOI 套第二篇。
-- 基线：`FAIL | errors=16 warnings=1`，退出码 1（预期）。
-- `compare.py`：真算 11 项指标，证据完整率 71.4%→100.0%、quote 可核率 42.9%→100.0%、内核 error 16→0。
+- 基线：`FAIL | errors=14 warnings=1`，退出码 1（预期）。
+- `compare.py`：真算 11 项指标，证据完整率 71.4%→100.0%、quote 可核率 42.9%→100.0%、内核 error 14→0。
 
 **开发中修正**
 - `compare.py` 的别名指标原只查 `kind` 与 quote 非空，未核引文是否在锚点；改为核引文，并把表头改为「别名合并引文可核率」，区分「引文可核」与「依据语义成立」。

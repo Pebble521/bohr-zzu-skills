@@ -1,5 +1,17 @@
 # 变更记录
 
+## v0.4.2（2026-12-01）修复 PDF-only 路径 + 补齐"关系准"保真类型
+
+- **修复 `ingest` 丢 case_id / 契约的严重 bug**：旧版对 PDF-only 案例把 `case_id` 写成 `unknown`、
+  把 `output_contract` 清空、锚点全标 `synthetic`。现改为读回原 `case.json`，保留 case_id、
+  output_contract 与材料文件名，并把正文页码标记（`Page N`/`第N页`）转成 `locator=page=N`。
+- `cmd_build` 增加防御：以 `case.json` 的 case_id 为唯一权威，覆盖工作稿可能残留的 unknown。
+- 保真类型新增 `reference`（指代）与 `causal`（因果/让步/比较）；复核队列新增"指代与回指"、
+  并把"关联、预测与因果"扩展为"关联、因果、让步与比较"，对齐细则"关系准"。
+- **修复 `check` 把 16 字段信封误判为 draft 必填项**：draft 是内部 schema，信封字段由 `build`
+  生成、`selfcheck` 复检。修复后按内部 schema 写 draft 不再报"缺少顶层字段"假错误。
+- 修正 SKILL.md 的 PDF 流程矛盾：ingest 后**不要重跑 init**（会清空锚点）。
+
 ## v0.4.1（2026-12-01）修复数字抽取假阳性
 
 - `inspect_case.py` 的 `NUMBER_RE` 增加 `(?<![A-Za-z]-)` 负向后顾：

@@ -185,6 +185,90 @@ def fill_contract_keys(result, contract):
     return result
 
 
+# ---------------- ingest 辅助 ----------------
+
+def _as_int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+PAGE_MARK_RE = re.compile(r"\[?\s*[Pp]age\s*(\d+)\s*\]?\s*$|第\s*(\d+)\s*页")
+
+
+def _paragraphs_from_text(raw):
+    """按空行与页码标记把纯文本切段；返回 [(pid, page, text)]，pid 恒 None。"""
+    out = []
+    page = None
+    buf = []
+
+    def flush():
+        nonlocal buf
+        txt = " ".join(x.strip() for x in buf if x.strip()).strip()
+        if txt:
+            out.append((None, page, txt))
+        buf = []
+
+    for line in raw.split("\n"):
+        s = line.strip()
+        if not s:
+            flush()
+            continue
+        m = PAGE_MARK_RE.match(s)
+        if m and len(s) <= 40:
+            page = _as_int(m.group(1) or m.group(2))
+            flush()
+            continue
+        buf.append(s)
+    flush()
+    return out
+
+
+def _paragraphs_from_json(data):
+    """把 JSON 抽取结果转成 [(pid, page, text)]。兼容 paragraphs/blocks/sections/pages/text/content。"""
+    out = []
+
+    def add(item):
+        if isinstance(item, dict):
+            txt = str(item.get("text") or item.get("content") or "").strip()
+            if txt:
+                pid = str(item.get("paragraph_id") or item.get("id") or "").strip() or None
+                page = _as_int(item.get("page") or item.get("page_number") or item.get("page_num"))
+                out.append((pid, page, txt))
+        elif isinstance(item, str):
+            s = item.strip()
+            if s:
+                out.append((None, None, s))
+
+    if isinstance(data, dict):
+        hit = False
+        for key in ("paragraphs", "blocks", "text", "content", "sections"):
+            v = data.get(key)
+            if isinstance(v, list):
+                hit = True
+                for item in v:
+                    add(item)
+        pages = data.get("pages")
+        if isinstance(pages, list):
+            hit = True
+            for pg in pages:
+                if isinstance(pg, dict):
+                    pnum = _as_int(pg.get("page") or pg.get("page_number") or pg.get("page_num"))
+                    ptxt = str(pg.get("text") or pg.get("content") or "").strip()
+                    if ptxt:
+                        out.append((None, pnum, ptxt))
+                    for blk in (pg.get("blocks") or pg.get("paragraphs") or []):
+                        if isinstance(blk, dict):
+                            add(blk)
+        if not hit and data.get("text"):
+            out.append((None, None, str(data["text"]).strip()))
+    elif isinstance(data, list):
+        for item in data:
+            add(item)
+    return [x for x in out if x[2]]
+
+
 # ---------------- init ----------------
 
 def cmd_init(args):
@@ -295,84 +379,100 @@ def cmd_init(args):
 # ---------------- ingest ----------------
 
 def cmd_ingest(args):
-    """把外部抽取的正文（PDF 文本工具/OCR 输出）登记为锚点，供 PDF-only 案例使用。"""
+    """把外部抽取的正文（PDF 文本工具/OCR 输出）登记为锚点，供 PDF-only 案例使用。
+
+    与旧版关键区别：保留原 case.json 的 case_id、output_contract 与材料文件，
+    不再把 case_id 写成 unknown、把契约清空；正文中的页码标记会转成 locator。
+    """
     work_dir = Path(args.work or WORK_DIR)
     output_dir = Path(args.output or OUTPUT_DIR)
     work_dir.mkdir(parents=True, exist_ok=True)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     src = Path(args.text)
-    paragraphs = []
     if not src.exists():
         log(json.dumps({"error": "抽取文本不存在: {}".format(src)}, ensure_ascii=False))
         return 0
+
+    # ---- 读原 case.json，保留 case_id / 契约 / 材料文件（修复：旧版全丢）----
+    case_data = load_json(INPUT_DIR / "case.json", {}) or {}
+    case_id = None
+    if isinstance(case_data, dict):
+        case_id = str(case_data.get("case_id") or case_data.get("id") or "").strip() or None
+    contract, contract_path = find_contract(case_data) if isinstance(case_data, dict) else (None, None)
+    files = detect_material_files(case_data, INPUT_DIR) if isinstance(case_data, dict) else []
+    source_id = Path(files[0]).name if files else "extracted"
+
+    # ---- 解析抽取文本 → [(pid, page, text)] ----
     raw = src.read_text(encoding="utf-8-sig", errors="replace")
+    paragraphs = []
     if src.suffix.lower() == ".json":
-        data = load_json(src, {})
-        if isinstance(data, dict):
-            for key in ("paragraphs", "blocks", "text", "content", "sections"):
-                if isinstance(data.get(key), list):
-                    for item in data[key]:
-                        if isinstance(item, dict) and item.get("text"):
-                            paragraphs.append((str(item.get("paragraph_id") or item.get("id") or ""),
-                                               item["text"]))
-                        elif isinstance(item, str):
-                            paragraphs.append(("", item))
-                    break
-            else:
-                if isinstance(data, list):
-                    for item in data:
-                        if isinstance(item, dict) and item.get("text"):
-                            paragraphs.append((str(item.get("paragraph_id") or item.get("id") or ""),
-                                               item["text"]))
-                        elif isinstance(item, str):
-                            paragraphs.append(("", item))
-        elif isinstance(data, list):
-            for item in data:
-                if isinstance(item, dict) and item.get("text"):
-                    paragraphs.append((str(item.get("paragraph_id") or item.get("id") or ""),
-                                       item["text"]))
-                elif isinstance(item, str):
-                    paragraphs.append(("", item))
+        paragraphs = _paragraphs_from_json(load_json(src, {}))
     if not paragraphs:
-        # 纯文本：按空行分段
-        parts = re.split(r"\n\s*\n", raw.strip())
-        paragraphs = [("", p.strip()) for p in parts if p.strip()]
+        paragraphs = _paragraphs_from_text(raw)
 
     anchors = []
-    for i, (pid, text) in enumerate(paragraphs, 1):
-        loc = "paragraph_id={}".format(pid) if pid else None
-        anchors.append({"anchor_id": "s{}".format(i), "source_id": "extracted",
-                        "locator": loc, "synthetic": loc is None, "text": text.strip()})
+    for i, (pid, page, text) in enumerate(paragraphs, 1):
+        if pid:
+            loc = "paragraph_id={}".format(pid)
+            synthetic = False
+        elif page is not None:
+            loc = "page={}".format(page)
+            synthetic = False
+        else:
+            loc = None
+            synthetic = True
+        anchors.append({"anchor_id": "s{}".format(i), "source_id": source_id,
+                        "locator": loc, "synthetic": synthetic, "text": text.strip()})
 
-    case_id = "unknown"
-    anchors_doc = {"case_id": case_id, "input_id": src.name, "anchor_count": len(anchors),
-                   "synthetic_count": sum(1 for a in anchors if a["synthetic"]), "anchors": anchors}
+    if not anchors:
+        anchors = [{"anchor_id": "s1", "source_id": source_id, "locator": None,
+                    "synthetic": True, "text": ""}]
+
+    case_id = case_id or "unknown"
+    anchors_doc = {"case_id": case_id, "input_id": case_id if case_id != "unknown" else src.stem,
+                   "anchor_count": len(anchors),
+                   "synthetic_count": sum(1 for a in anchors if a["synthetic"]),
+                   "anchors": anchors}
     save_json(work_dir / "anchors.json", anchors_doc)
     (work_dir / "anchors.sha256").write_text(ic.scope_digest(anchors_doc) + "\n", encoding="utf-8")
 
     manifest = ["# 摸底报告（ingest）", "", "- 来源: {}".format(src), "",
-                "- 锚点数: {}".format(len(anchors)), "", "## 锚点清单", ""]
+                "- case_id: {}".format(case_id),
+                "- output_contract 位置: {}".format(contract_path or "（未声明）"),
+                "- output_contract 字段: {}".format(
+                    ", ".join(contract_keys(contract)) if contract is not None else "（未声明）"),
+                "- 锚点数: {}（synthetic {}）".format(len(anchors), anchors_doc["synthetic_count"]),
+                "", "## 锚点清单", ""]
     for a in anchors:
         manifest.append("- `{}` [{}] {}: {}".format(
             a["anchor_id"], a["locator"] or "synthetic", a["source_id"],
             a["text"][:80].replace("\n", " ") + ("…" if len(a["text"]) > 80 else "")))
     (work_dir / "manifest.md").write_text("\n".join(manifest), encoding="utf-8")
 
-    result = envelope(case_id, "partial", "已从 {} 登记 {} 段外部抽取正文，翻译尚未开始。".format(src.name, len(anchors)))
-    result["output_contract"] = {}
-    result["sources"] = [{"id": "S1", "file": str(src), "kind": src.suffix.lstrip("."), "readable": True}]
+    result = envelope(case_id, "partial",
+                      "已从 {} 登记 {} 段外部抽取正文，翻译尚未开始。".format(src.name, len(anchors)))
+    result["output_contract"] = contract if contract is not None else {}
+    result["sources"] = [{"id": "S1", "file": str(src), "kind": src.suffix.lstrip(".") or "text",
+                          "readable": True}]
     result["coverage"] = {"required": len(anchors), "done": 0, "rate": 0.0,
                           "missing": [a["anchor_id"] for a in anchors], "notes": "未开始翻译"}
     result["translation_direction"] = "unclear"
     result["segments"] = []
     result["glossary"] = []
     result["fidelity_check"] = []
-    result["source_map"] = []
+    result["source_map"] = [{"source_id": source_id, "label": source_id,
+                             "locator_type": "page" if any(
+                                 a["locator"] and str(a["locator"]).startswith("page=") for a in anchors)
+                             else "none"}]
+    result["uncertainty"] = []
+    result["changes"] = []
+    result = fill_contract_keys(result, contract)
+    result["runtime"]["elapsed_seconds"] = round(time.time() - START_TIME, 1)
     save_json(output_dir / "result.json", result)
 
     log(json.dumps({"case_id": case_id, "anchors": len(anchors), "source": str(src),
-                    "out": str(work_dir)}, ensure_ascii=False))
+                    "contract": contract_path or None, "out": str(work_dir)}, ensure_ascii=False))
     return 0
 
 
@@ -607,6 +707,14 @@ def cmd_build(args):
     case_data = load_json(INPUT_DIR / "case.json", {})
     contract, contract_path = find_contract(case_data)
     files = detect_material_files(case_data, INPUT_DIR)
+
+    # 防御：case.json 的 case_id 是唯一权威来源，覆盖 ingest/工作稿可能残留的 unknown
+    official_case_id = str((case_data or {}).get("case_id") or (case_data or {}).get("id") or "").strip()
+    if official_case_id:
+        if anchors_doc and isinstance(anchors_doc, dict):
+            anchors_doc["case_id"] = official_case_id
+        if draft and isinstance(draft, dict):
+            draft["case_id"] = official_case_id
 
     if not anchors_doc:
         anchors_doc = {"case_id": (case_data or {}).get("case_id", "unknown"),

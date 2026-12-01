@@ -1,6 +1,7 @@
 version: "1.1"
 description: 保真候选与逐段复核口径
 candidate_extraction: scripts/inspect_case.py
+kinds: [number, unit, formula, citation, negation, qualifier, figure_table, reference, causal]
 automatic_checks:
   source_value_must_be_in_anchor: true
   compare_numeric_token_counts: true

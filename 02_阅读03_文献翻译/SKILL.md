@@ -62,7 +62,7 @@ python3 /skills/weekly-skill/scripts/main.py selfcheck  # 复检 result.json（�
 2. 扫描件/无文字层 → PDF 渲染成图 → OCR；读不清的区域登记缺口，不猜；
 3. 双栏/跨页 → 用渲染核对阅读序，跨页段落合并为同一锚点并在 `locator` 保留页码范围。
 
-把抽取的正文按原文顺序补进 `/app/work/anchors.json`，**然后重跑 `init`**（刷新 `anchors.sha256` 范围指纹），再继续。若 `case.json` 只引用 PDF、没有内嵌正文，用平台工具抽出正文后 `main.py ingest --text <抽取文本>` 直接登记锚点。**实际读文件，不根据领域标签假设内容。**
+PDF 情况分清两条路：若 `case.json` 内嵌了正文，`init` 已生成锚点，直接进 Step 2。若只引用 PDF、没有内嵌正文，用平台工具抽出正文存到 `/app/work/extracted.txt`，再 `main.py ingest --text /app/work/extracted.txt` 登记锚点——ingest 会**保留原 case.json 的 case_id 与 output_contract**，并把正文里的页码标记（`Page N` / `第N页`）转成 `locator=page=N`。**不要重跑 `init`**：那会用空锚点覆盖 ingest 的结果。**实际读文件，不根据领域标签假设内容。**
 
 ### Step 2 — 切段确认（show）
 
@@ -154,7 +154,7 @@ python3 /skills/weekly-skill/scripts/main.py selfcheck  # 复检 result.json（�
                 "evidence": [{"anchor_id": "s1", "quote": "原文连续片段", "location": "paragraph_id=p1"}],
                 "untranslated": [{"token": "图中公式", "reason": "图片无文字层", "action": "人工确认"}]}],
   "glossary": [{"term": "", "aliases": [], "translation": "", "anchor_id": "", "decision_basis": "", "source_id": ""}],
-  "fidelity_check": [{"kind": "number|unit|formula|citation|negation|qualifier|figure_table",
+  "fidelity_check": [{"kind": "number|unit|formula|citation|negation|qualifier|figure_table|reference|causal",
                       "source_value": "12.5 mg", "anchor_id": "s1", "status": "kept|changed|missing|unclear", "note": ""}],
   "source_map": [{"source_id": "paperA", "label": "", "locator_type": "paragraph_id|section_id|block_id|page|none"}]
 }

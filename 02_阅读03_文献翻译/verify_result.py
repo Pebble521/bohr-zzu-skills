@@ -31,7 +31,8 @@ STATUS_ENUM = {"success", "partial", "cannot_determine", "refused"}
 TOP_REQUIRED = {"case_id", "input_id", "status", "glossary", "segments",
                 "fidelity_check", "source_map", "uncertainty", "changes"}
 FIDELITY_KINDS = {"number", "unit", "formula", "citation",
-                  "negation", "qualifier", "figure_table"}
+                  "negation", "qualifier", "figure_table",
+                  "reference", "causal"}
 FIDELITY_STATUS = {"kept", "changed", "missing", "unclear"}
 UNTRANSLATED_ACTIONS = {"人工确认", "需要OCR", "需要原文"}
 PLACEHOLDER_MARKS = ("〔待补:", "〔未译:", "〔存疑:")
@@ -113,9 +114,11 @@ def run_checks(result, anchors_doc, official_keys=None, scope_digest_expected=No
     by_id = {str(a["anchor_id"]): a for a in anchor_list}
     multi_source = len({str(a.get("source_id") or "") for a in anchor_list}) > 1
 
-    for k in sorted(TOP_REQUIRED | official_keys):
+    for k in sorted(TOP_REQUIRED):
         if k not in result:
             errors.append(f"缺少顶层字段: {k}")
+    # 契约字段的完整性由 build 的 fill_contract_keys 保证、selfcheck 复检，
+    # 不在 draft 校验阶段强制（draft 是内部 schema，不含信封字段）。
     if not norm(result.get("case_id")):
         errors.append("case_id 为空")
     elif anchors_doc.get("case_id") not in (None, "unknown", str(result["case_id"])):

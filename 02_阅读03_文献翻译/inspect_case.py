@@ -263,9 +263,14 @@ def fidelity_candidates(anchors):
 
 REVIEW_PATTERNS = {
     "否定与限定": (PATTERNS["negation"], PATTERNS["qualifier"]),
-    "关联、预测与因果": (re.compile(
-        r"\b(?:associat\w*|correlat\w*|predict\w*|caus\w*|lead(?:s)? to|result(?:s)? in)\b"
-        r"|相关|关联|预测|因果|导致", re.I),),
+    "关联、因果、让步与比较": (re.compile(
+        r"\b(?:associat\w*|correlat\w*|predict\w*|caus\w*|lead(?:s)? to|result(?:s)? in"
+        r"|although|though|whereas|while|despite|in contrast|by contrast|compared (?:with|to)"
+        r"|rather than|instead|because|since|therefore|thus|hence)\b"
+        r"|相关|关联|预测|因果|导致|尽管|虽然|然而|相比之下|而非", re.I),),
+    "指代与回指": (re.compile(
+        r"\b(?:this|that|these|those|it|they|them|their|its|which|the former|the latter)\b"
+        r"|其|该|此|这|那|前者|后者|其中"),),
     "统计与量表": (re.compile(
         r"\b(?:confidence interval|hazard ratio|odds ratio|adjusted|per.protocol|reverse.scor\w*|Likert)\b"
         r"|置信区间|调整后|按方案|反向计分", re.I), RELATION_RE),

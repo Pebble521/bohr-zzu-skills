@@ -90,7 +90,7 @@
 
 | 字段 | 类型 | 必填 | 判定口径 |
 |---|---|---|---|
-| `kind` | enum | 是 | `number`/`unit`/`formula`/`citation`/`negation`/`qualifier`/`figure_table` |
+| `kind` | enum | 是 | `number`/`unit`/`formula`/`citation`/`negation`/`qualifier`/`figure_table`/`reference`(指代)/`causal`(因果·让步·比较) |
 | `source_value` | string | 是 | 原文原样值，如 `12.5 mg`、`[7]`、`no significant difference` |
 | `anchor_id` | string | 是 | 来源锚点 |
 | `status` | enum | 是 | `kept`（原样）/`changed`（调整）/`missing`（原文有译文丢）/`unclear`（读不清） |

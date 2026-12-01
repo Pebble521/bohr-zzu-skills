@@ -97,7 +97,9 @@ $PY "$D/scripts/compare.py" --baseline BASELINE.json --skill /app/output/result.
 
 `/app/output/result.json` 含 `case_id` 与 `output_contract` 全部字段；核心为 `sources`/`root_metadata`/`root_attribution`/`nodes`/`edges`/`merge_decisions`/`queries`/`incremental_update`/`uncertainty`。字段定义见 `FIELD_DICT.md`，schema 见 `SKILL.md` 第 4 节。附加 `verification.json`（verdict/errors/warnings/stats）与 `comparison.md`（真算对照表）。
 
-## 6. 实测记录（**合成案例，仅证明脚本可用，数字严禁提交**）
+## 6. 实测记录
+
+### 6.1 合成自测（`examples/`，仅证明脚本可用，数字严禁进入提交材料）
 
 用 `examples/sample_case.json`（两篇虚构论文，7 个 JATS 段落、2 个来源）实跑：
 
@@ -115,9 +117,34 @@ $PY "$D/scripts/compare.py" --baseline BASELINE.json --skill /app/output/result.
 
 > 开发中修正：`compare.py` 的「别名合并引文可核率」最初只查 `merge_basis.kind` 与 quote 非空，未核引文是否在锚点；已改为核引文，并把表头改为「引文可核率」，避免把「依据语义成立」与「引文可核」混为一谈。
 
+### 6.2 真实两篇成对自测（开发目录，数字由脚本真算）
+
+两篇独立、真实、开放论文：Wu 等 2023（`10.1016/j.socscimed.2023.115695`）与 Xu 等 2021（`10.3389/fpubh.2021.779720`，CC BY 4.0），共 14 个 JATS 段落锚点。自测材料在开发目录 `开发自测/阅读15/成对试跑/`，**不随作品提交**；正式案例由平台提供。
+
+| 条件 | 校验 | 规模 |
+|---|---|---|
+| 基础 Agent（无 Skill） | `FAIL | errors=437 warnings=13` | 63 节点 / 64 边 / 7 查询 |
+| 加载 Skill | `PASS | errors=0 warnings=0` | 40 节点 / 29 边 / 6 查询 |
+
+`compare.py` 真算：
+
+| 指标 | 基础 Agent | 加载 Skill | 差值 |
+|---|---:|---:|---:|
+| 证据三元组完整率(%) | 44.9 | 100.0 | +55.1 |
+| quote 可核率(%) | 44.9 | 100.0 | +55.1 |
+| 别名合并引文可核率(%) | 0.0 | 100.0 | +100.0 |
+| 关系词表合规率(%) | 0.0 | 100.0 | +100.0 |
+| 同名不同对象 distinct 记录数 | 0 | 1 | +1 |
+| 跨篇隔离违规数 | 3 | 0 | -3 |
+| 内核 error 数 | 437 | 0 | -437 |
+
+耗时（单次观察，待 trace/回执佐证）：基础 Agent 245 s、人工核对 20 分钟；加载 Skill 327 s、人工核对 5 分钟。Agent 端 +82 s，人工端 -15 分钟（-75%），合计省约 13.6 分钟/案例。
+
+> 口径：位置口径合规率与查询带证据率两项因基线大量缺 `paragraph_id` 而趋近 100%，不代表基线正确；真实差距以证据三元组完整率、quote 可核率、内核 error 数为准。效率增益的落点是「人工返工与校对时间下降」，不是 Agent 更快；单次观察不据以估算稳定速度增益。
+
 ## 7. 限制
 
-- 骨架阶段只用合成两篇论文验证；**真实材料成对对照是后续工作，本次不做**。
+- 已用两篇真实开放论文做过一次成对自测（见 6.2），但官方三个固定案例与重复评测仍由平台提供；本包不携带正式案例、白板或预生成正式结果。
 - 官方隐藏 `case.json` 字段未公开，脚本对段落/来源结构做递归容错识别，真实结构可能需微调。
 - 不解析图像像素、补充附件与底层临床/实验数据，不推断其中数值。
 - 同名判定依赖 `identity`（dataset/sample/model/condition）；材料未给出时只能记为候选，不能断言同一对象。
@@ -125,7 +152,7 @@ $PY "$D/scripts/compare.py" --baseline BASELINE.json --skill /app/output/result.
 
 ## 8. 待办（真活，不属于骨架）
 
-1. 用真实成对材料跑 baseline vs Skill 对照，真数字填增益表。
+1. 真实成对自测已完成（见 6.2）；补三次重复运行与计时回执，把单次观察升级为可复核的效率证据。
 2. 按官方 `case.json` 结构微调解析字段。
 3. 用未登录浏览器确认 `GITHUB_URL.txt` 中的作品链接可见（+5 分才有效）。
 4. 按 rubric 逐项自查补分；改动写进 `CHANGELOG.md`。

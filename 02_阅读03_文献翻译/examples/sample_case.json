@@ -1,0 +1,29 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "sample-paper-01",
+  "task": "将以下英文医学论文摘要逐段翻译成中文，要求术语一致、保留数字单位与否定关系、逐段可核对。",
+  "output_contract": {
+    "required": ["case_id", "status", "glossary", "segments", "fidelity_check", "uncertainty"]
+  },
+  "material": [
+    {
+      "source_id": "paperA",
+      "label": "Sample: heart failure study (SYNTHETIC)",
+      "paragraphs": [
+        {
+          "paragraph_id": "p1",
+          "text": "Background: Heart failure (HF) remains a leading cause of hospitalization worldwide. In this study, we investigated whether a new care pathway reduced 30-day readmission in patients with HF."
+        },
+        {
+          "paragraph_id": "p2",
+          "text": "Methods: We analyzed 1,245 patients admitted between 2019 and 2022. The primary outcome was 30-day readmission. Results showed no significant difference between the two groups (HR 0.92, 95% CI 0.78-1.09)."
+        },
+        {
+          "paragraph_id": "p3",
+          "text": "Conclusions: The intervention may reduce readmission, but the difference was not statistically significant. Larger trials are suggested before widespread implementation [7]."
+        }
+      ]
+    }
+  ],
+  "_warning": "本文件为合成示例，严禁作为正式案例或答案提交。"
+}

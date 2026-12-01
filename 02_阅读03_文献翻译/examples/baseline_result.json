@@ -1,0 +1,32 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "sample-paper-01",
+  "translation_direction": "en-zh",
+  "status": "partial",
+  "glossary": [],
+  "segments": [
+    {
+      "segment_id": "s1", "order": 1, "source_anchor": "s1", "source_id": "paperA",
+      "source_text": "Background: Heart failure (HF) remains a leading cause of hospitalization worldwide. In this study, we investigated whether a new care pathway reduced 30-day readmission in patients with HF.",
+      "translation": "背景：心力衰竭仍是世界范围内住院的主要原因。本研究调查了一个新的护理途径是否减少心衰患者的30天再入院。",
+      "terms_used": [],
+      "translation_note": "",
+      "evidence": [],
+      "untranslated": []
+    },
+    {
+      "segment_id": "s3", "order": 2, "source_anchor": "s3", "source_id": "paperA",
+      "source_text": "Conclusions: The intervention may reduce readmission, but the difference was not statistically significant. Larger trials are suggested before widespread implementation [7].",
+      "translation": "结论：干预可以减少再入院，但差异有统计学意义。建议推广。",
+      "terms_used": [],
+      "translation_note": "",
+      "evidence": [],
+      "untranslated": []
+    }
+  ],
+  "fidelity_check": [],
+  "source_map": [{"source_id": "paperA", "label": "Sample heart failure study", "locator_type": "paragraph_id"}],
+  "uncertainty": [{"item": "段落覆盖", "reason": "未译 Methods 段", "action": "人工确认"}],
+  "changes": [],
+  "_warning": "本文件模拟基础 Agent 常见失败（漏段、术语漂移、否定反转、无证据），仅为合成示例，严禁提交。"
+}

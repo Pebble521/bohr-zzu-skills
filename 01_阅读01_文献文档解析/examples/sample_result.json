@@ -1,0 +1,577 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "status": "partial",
+  "summary": "已产出可核的结构化解析（13 块，结构覆盖 5/10），存在 1 项校验失败或待确认项，见 errors/uncertainty。",
+  "artifacts": [
+    {
+      "path": "C:\\Users\\35516\\Desktop\\玻尔\\bohrium\\test_reading01\\out_ex\\parsed.md",
+      "kind": "markdown",
+      "description": "按阅读顺序的人可读解析结果"
+    },
+    {
+      "path": "C:\\Users\\35516\\Desktop\\玻尔\\bohrium\\test_reading01\\out_ex\\verification.json",
+      "kind": "json",
+      "description": "机械校验结果"
+    }
+  ],
+  "primary_result": {
+    "document": {
+      "title": "A Sample Study of Two-Column Layout",
+      "authors": [],
+      "affiliations": [],
+      "abstract": "Abstract: This paper demonstrates a two-column layout.",
+      "sections": [],
+      "tables": [],
+      "figures": [
+        {
+          "page": 1,
+          "block_id": "p1b10",
+          "caption": "Figure 1: overall architecture."
+        }
+      ],
+      "formulas": [],
+      "references": [
+        {
+          "page": 2,
+          "block_id": "p2b3",
+          "text": "References and notes in the left column of page two."
+        }
+      ],
+      "footnotes": [],
+      "non_body": [
+        {
+          "page": 1,
+          "bbox": [
+            60.0,
+            40.0,
+            552.0,
+            62.0
+          ],
+          "text": "Journal of Sample Studies, Vol. 1",
+          "type": "header_footer",
+          "block_id": "p1b1",
+          "column": null,
+          "structure": {},
+          "reason": "页眉/页脚/页码，按规则不并入正文"
+        },
+        {
+          "page": 1,
+          "bbox": [
+            60.0,
+            740.0,
+            552.0,
+            760.0
+          ],
+          "text": "Journal of Sample Studies, Vol. 1",
+          "type": "header_footer",
+          "block_id": "p1b11",
+          "column": null,
+          "structure": {},
+          "reason": "页眉/页脚/页码，按规则不并入正文"
+        },
+        {
+          "page": 1,
+          "bbox": [
+            300.0,
+            770.0,
+            320.0,
+            786.0
+          ],
+          "text": "1",
+          "type": "header_footer",
+          "block_id": "p1b12",
+          "column": null,
+          "structure": {},
+          "reason": "页眉/页脚/页码，按规则不并入正文"
+        },
+        {
+          "page": 2,
+          "bbox": [
+            60.0,
+            40.0,
+            552.0,
+            62.0
+          ],
+          "text": "Journal of Sample Studies, Vol. 1",
+          "type": "header_footer",
+          "block_id": "p2b1",
+          "column": null,
+          "structure": {},
+          "reason": "页眉/页脚/页码，按规则不并入正文"
+        },
+        {
+          "page": 2,
+          "bbox": [
+            60.0,
+            740.0,
+            552.0,
+            760.0
+          ],
+          "text": "Journal of Sample Studies, Vol. 1",
+          "type": "header_footer",
+          "block_id": "p2b6",
+          "column": null,
+          "structure": {},
+          "reason": "页眉/页脚/页码，按规则不并入正文"
+        },
+        {
+          "page": 2,
+          "bbox": [
+            300.0,
+            770.0,
+            320.0,
+            786.0
+          ],
+          "text": "2",
+          "type": "header_footer",
+          "block_id": "p2b7",
+          "column": null,
+          "structure": {},
+          "reason": "页眉/页脚/页码，按规则不并入正文"
+        }
+      ],
+      "block_count": 13
+    },
+    "blocks": [
+      {
+        "page": 1,
+        "bbox": [
+          150.0,
+          90.0,
+          462.0,
+          130.0
+        ],
+        "text": "A Sample Study of Two-Column Layout",
+        "type": "title",
+        "block_id": "p1b2",
+        "column": "full",
+        "structure": {},
+        "reading_order": 1,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=1&block=p1b2",
+          "anchor_text": "A Sample Study of Two-Column Layout"
+        }
+      },
+      {
+        "page": 1,
+        "bbox": [
+          60.0,
+          150.0,
+          280.0,
+          172.0
+        ],
+        "text": "Abstract: This paper demonstrates a two-column layout.",
+        "type": "abstract",
+        "block_id": "p1b3",
+        "column": "full",
+        "structure": {},
+        "reading_order": 2,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=1&block=p1b3",
+          "anchor_text": "Abstract: This paper demonstrates a two-column layout."
+        }
+      },
+      {
+        "page": 1,
+        "bbox": [
+          60.0,
+          190.0,
+          280.0,
+          250.0
+        ],
+        "text": "Introduction. Background text in the left column first paragraph.",
+        "type": "paragraph",
+        "block_id": "p1b4",
+        "column": "left",
+        "structure": {},
+        "reading_order": 3,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=1&block=p1b4",
+          "anchor_text": "Introduction. Background text in the left column first paragraph."
+        }
+      },
+      {
+        "page": 1,
+        "bbox": [
+          60.0,
+          260.0,
+          280.0,
+          320.0
+        ],
+        "text": "Methods. We describe the method in the left column second paragraph.",
+        "type": "paragraph",
+        "block_id": "p1b5",
+        "column": "left",
+        "structure": {},
+        "reading_order": 4,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=1&block=p1b5",
+          "anchor_text": "Methods. We describe the method in the left column second paragraph."
+        }
+      },
+      {
+        "page": 1,
+        "bbox": [
+          60.0,
+          330.0,
+          280.0,
+          390.0
+        ],
+        "text": "Results are shown in Table 1 with three rows of values.",
+        "type": "paragraph",
+        "block_id": "p1b6",
+        "column": "left",
+        "structure": {},
+        "reading_order": 5,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=1&block=p1b6",
+          "anchor_text": "Results are shown in Table 1 with three rows of values."
+        }
+      },
+      {
+        "page": 1,
+        "bbox": [
+          60.0,
+          410.0,
+          280.0,
+          430.0
+        ],
+        "text": "Figure 1: overall architecture.",
+        "type": "caption",
+        "block_id": "p1b10",
+        "column": "left",
+        "structure": {},
+        "reading_order": 6,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=1&block=p1b10",
+          "anchor_text": "Figure 1: overall architecture."
+        }
+      },
+      {
+        "page": 1,
+        "bbox": [
+          332.0,
+          190.0,
+          552.0,
+          250.0
+        ],
+        "text": "Related work appears in the right column first paragraph.",
+        "type": "paragraph",
+        "block_id": "p1b7",
+        "column": "right",
+        "structure": {},
+        "reading_order": 7,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=1&block=p1b7",
+          "anchor_text": "Related work appears in the right column first paragraph."
+        }
+      },
+      {
+        "page": 1,
+        "bbox": [
+          332.0,
+          260.0,
+          552.0,
+          320.0
+        ],
+        "text": "More related work in the right column second paragraph.",
+        "type": "paragraph",
+        "block_id": "p1b8",
+        "column": "right",
+        "structure": {},
+        "reading_order": 8,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=1&block=p1b8",
+          "anchor_text": "More related work in the right column second paragraph."
+        }
+      },
+      {
+        "page": 1,
+        "bbox": [
+          332.0,
+          330.0,
+          552.0,
+          390.0
+        ],
+        "text": "Discussion continues in the right column third paragraph and the finding",
+        "type": "paragraph",
+        "block_id": "p1b9",
+        "column": "right",
+        "structure": {},
+        "reading_order": 9,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=1&block=p1b9",
+          "anchor_text": "Discussion continues in the right column third paragraph and the finding"
+        }
+      },
+      {
+        "page": 2,
+        "bbox": [
+          60.0,
+          90.0,
+          280.0,
+          150.0
+        ],
+        "text": "The conclusion continues from the previous page without a period",
+        "type": "paragraph",
+        "block_id": "p2b2",
+        "column": "left",
+        "structure": {},
+        "note": "承接上页末段（跨页续接，需人工确认）",
+        "reading_order": 10,
+        "unreadable": false,
+        "evidence": {
+          "locator": "page=2&block=p2b2",
+          "anchor_text": "The conclusion continues from the previous page without a period"
+        }
+      },
+      {
+        "page": 2,
+        "bbox": [
+          60.0,
+          160.0,
+          280.0,
+          220.0
+        ],
+        "text": "References and notes in the left column of page two.",
+        "type": "reference",
+        "block_id": "p2b3",
+        "column": "left",
+        "structure": {},
+        "reading_order": 11,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=2&block=p2b3",
+          "anchor_text": "References and notes in the left column of page two."
+        }
+      },
+      {
+        "page": 2,
+        "bbox": [
+          332.0,
+          90.0,
+          552.0,
+          150.0
+        ],
+        "text": "Acknowledgements in the right column of page two.",
+        "type": "paragraph",
+        "block_id": "p2b4",
+        "column": "right",
+        "structure": {},
+        "reading_order": 12,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=2&block=p2b4",
+          "anchor_text": "Acknowledgements in the right column of page two."
+        }
+      },
+      {
+        "page": 2,
+        "bbox": [
+          332.0,
+          160.0,
+          552.0,
+          220.0
+        ],
+        "text": "Appendix material in the right column of page two.",
+        "type": "paragraph",
+        "block_id": "p2b5",
+        "column": "right",
+        "structure": {},
+        "reading_order": 13,
+        "unreadable": false,
+        "note": "",
+        "evidence": {
+          "locator": "page=2&block=p2b5",
+          "anchor_text": "Appendix material in the right column of page two."
+        }
+      }
+    ],
+    "layout": {
+      "column_mode": "double",
+      "detected_per_page": [
+        {
+          "page": 1,
+          "columns": 2,
+          "boundary_x": 306.0,
+          "width": 612,
+          "height": 792,
+          "blocks": 9
+        },
+        {
+          "page": 2,
+          "columns": 2,
+          "boundary_x": 306.0,
+          "width": 612,
+          "height": 792,
+          "blocks": 4
+        }
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "论文标题",
+      "quote": "A Sample Study of Two-Column Layout",
+      "locator": "page=1&block=p1b2",
+      "kind": "direct",
+      "verified": true
+    },
+    {
+      "id": "E2",
+      "claim": "摘要",
+      "quote": "Abstract: This paper demonstrates a two-column layout.",
+      "locator": "page=1&block=p1b3",
+      "kind": "direct",
+      "verified": true
+    },
+    {
+      "id": "E3",
+      "claim": "图表题注",
+      "quote": "Figure 1: overall architecture.",
+      "locator": "page=1&block=p1b10",
+      "kind": "direct",
+      "verified": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "file": "sample-two-column-paper.pdf",
+      "kind": "pdf",
+      "pages": null,
+      "readable": true,
+      "text_layer": null
+    }
+  ],
+  "coverage": {
+    "required": [
+      "title",
+      "authors",
+      "abstract",
+      "sections",
+      "tables",
+      "figures",
+      "formulas",
+      "references",
+      "footnotes",
+      "non_body"
+    ],
+    "done": 5,
+    "rate": 0.5,
+    "missing": [
+      "authors",
+      "sections",
+      "tables",
+      "formulas",
+      "footnotes"
+    ],
+    "detected": {
+      "title": true,
+      "authors": false,
+      "abstract": true,
+      "sections": false,
+      "tables": false,
+      "figures": true,
+      "formulas": false,
+      "references": true,
+      "footnotes": false,
+      "non_body": true
+    },
+    "notes": "未命中项表示该材料中可能本无此类结构，或抽取未覆盖；见 uncertainty。"
+  },
+  "verification": {
+    "checks": [
+      {
+        "id": "C1",
+        "name": "block_id 唯一",
+        "checked": 13,
+        "passed": 13,
+        "failed": 0
+      },
+      {
+        "id": "C2",
+        "name": "reading_order 1..N 递增",
+        "checked": 13,
+        "passed": 13,
+        "failed": 0
+      },
+      {
+        "id": "C3",
+        "name": "bbox 合法",
+        "checked": 13,
+        "passed": 13,
+        "failed": 0
+      },
+      {
+        "id": "C5",
+        "name": "evidence.anchor_text 可回本块",
+        "checked": 13,
+        "passed": 13,
+        "failed": 0
+      },
+      {
+        "id": "C6",
+        "name": "页眉页脚不混入正文",
+        "checked": 3,
+        "passed": 3,
+        "failed": 0
+      },
+      {
+        "id": "C7",
+        "name": "unreadable 块有 note",
+        "checked": 0,
+        "passed": 0,
+        "failed": 0
+      }
+    ],
+    "fail_count": 0,
+    "warn_count": 0,
+    "errors": [],
+    "warnings": []
+  },
+  "uncertainty": [
+    {
+      "item": "结构项缺失",
+      "reason": "未检测到: authors, sections, tables, formulas, footnotes",
+      "action": "确认材料是否本无此项，或回看对应页补录"
+    }
+  ],
+  "pending_human": [],
+  "errors": [],
+  "degradations": [],
+  "changes": [],
+  "runtime": {
+    "elapsed_seconds": 0.0,
+    "script_versions": {
+      "reorder": "2.0",
+      "finalize": "2.0"
+    }
+  },
+  "output_contract": {
+    "result": "required",
+    "status": "required"
+  },
+  "_warning": "合成示例，严禁作为正式案例结果提交"
+}

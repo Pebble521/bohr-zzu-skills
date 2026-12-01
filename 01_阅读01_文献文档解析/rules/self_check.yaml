@@ -1,0 +1,18 @@
+# 交付前自检清单（阅读01 文档解析）
+# C01–C08 由 scripts/finalize.py 的 verification 自动判定；其余由人工/Agent 复核。
+
+version: "2.0"
+
+checks:
+  - {id: C01, item: "case_id 与输入一致；output_contract 全部字段已原样回填", by: script}
+  - {id: C02, item: "result.json 16 字段齐全，可 json.load", by: script}
+  - {id: C03, item: "status 合法（ok/partial/failed）且与 coverage/verification 自洽", by: script}
+  - {id: C04, item: "block_id 全局唯一；bbox 数值合法且 x1>x0,y1>y0", by: script}
+  - {id: C05, item: "reading_order 从 1 严格递增不跳号", by: script}
+  - {id: C06, item: "每块 page 在 1..page_count 内，未自建页码", by: script}
+  - {id: C07, item: "evidence.anchor_text 是本块 text 的连续片段", by: script}
+  - {id: C08, item: "页眉页脚/页码归入 non_body，未混入正文", by: script}
+  - {id: C09, item: "unreadable 块有 note 原因；未凭空补字符或数值", by: human}
+  - {id: C10, item: "表格行列/合并单元格已对照原件；自动识别为候选的已标注", by: human}
+  - {id: C11, item: "README 含依赖/坐标约定/栏位阈值/块类型/未读标注/限制", by: human}
+  - {id: C12, item: "GITHUB_URL.txt 第一行为有效公开链接，未登录可打开", by: human}

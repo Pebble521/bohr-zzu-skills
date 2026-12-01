@@ -1,0 +1,41 @@
+# 阅读顺序与栏位判定规则
+# 由 scripts/reorder.py 执行；阈值可调，调整须写进 CHANGELOG.md。
+
+version: "2.0"
+description: 基于坐标几何的栏位判定与阅读顺序重排
+
+column_detection:
+  min_blocks_for_double: 4        # 正文块少于此数不判双栏，按单栏处理
+  cluster_gap_ratio: 0.18         # 左右簇中心间距 / 页宽 > 此值才判双栏
+  min_blocks_each_side: 2         # 每侧至少 2 个块
+  full_width_ratio: 0.62          # 块宽 / 页宽 > 此值视为跨栏块
+
+reordering:
+  single_column:
+    key: "y_then_x"               # 按 y 升序，同 y 带内按 x
+    y_tolerance: 3.0
+  double_column:
+    crossing_as_anchor: true      # 跨栏块作为锚点
+    left_first: true              # 相邻锚点之间先左栏后右栏
+    within_column: "y_asc"
+  cross_page:
+    detect_continuation: true     # 页末块与次页首块疑似续接时标 note
+    sentence_endings: [".", "。", "!", "！", "?", "？", ":", "："]
+
+header_footer:
+  detect_by_repetition: true
+  min_repeat_pages: 3             # 同一短文本在 >=3 页页顶/页底出现 → 页眉页脚
+  top_margin_ratio: 0.10
+  bottom_margin_ratio: 0.10
+  max_text_length: 120
+
+manual_override:
+  enabled: true
+  require_reason: true
+  field: "note"
+
+forbidden:
+  - "按 x 全局排序导致双栏左右交错"
+  - "把跨栏标题排进左栏末尾"
+  - "用估算坐标冒充真实 bbox"
+  - "把页眉页脚并入正文 block"

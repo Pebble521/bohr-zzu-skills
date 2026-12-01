@@ -1,0 +1,31 @@
+# 资源入口声明（Harbor Runtime contract: environment/resources.yaml）
+version: "2.0"
+skill_name: "layout-ordered-pdf-parser"
+entry_point: "../SKILL.md"
+
+runtime:
+  python: ">=3.9"
+  core_dependencies: []            # 核心脚本仅标准库
+  optional_dependencies: []        # 无第三方依赖
+  network_at_runtime: false
+
+  # 文本抽取优先使用平台运行时工具，脚本不内置 PDF 解析
+  platform_tools:
+    - {name: "pdf-text-tool", purpose: "提取带坐标的文本块（首选）"}
+    - {name: "pdf-render-tool", purpose: "渲染页面图像（扫描件/无文字层时）"}
+    - {name: "ocr-tool", purpose: "扫描页文字识别"}
+    - {name: "font-discovery", purpose: "乱码字体的字体信息查询"}
+    - {name: "scientific-python", purpose: "运行本包脚本"}
+
+bundled_files:
+  - {path: "../FIELD_DICT.md", role: "字段字典"}
+  - {path: "../rules/layout_rules.yaml", role: "栏位判定与阅读顺序规则"}
+  - {path: "../rules/self_check.yaml", role: "交付前自检清单"}
+  - {path: "../scripts/reorder.py", role: "阅读顺序重排（内核）"}
+  - {path: "../scripts/finalize.py", role: "组装 result.json + parsed.md + verification.json"}
+
+notes:
+  - "examples/ 为合成示例，严禁作为正式案例结果提交。"
+  - "正式输入由平台提供：/input/case.json 与 task.md；PDF 无预抽取答案层。"
+  - "最终产物写 /app/output，必须含 case_id 与 output_contract 全部字段。"
+  - "脚本退出码恒为 0；异常写入 result.json.errors，不让 Harness 拿不到结果。"

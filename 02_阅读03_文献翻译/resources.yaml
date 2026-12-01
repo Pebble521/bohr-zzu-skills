@@ -1,0 +1,37 @@
+# 资源入口声明（Harbor Runtime contract: environment/resources.yaml）
+# 本作品所有 bundled 文件均相对本文件所在目录；无外部二进制依赖。
+
+version: "1.1"
+skill_name: "evidence-locked-bilingual-translation"
+entry_point: "../SKILL.md"
+
+runtime:
+  python: ">=3.9"
+  external_packages: []      # 仅标准库，无需安装
+  network_at_runtime: false  # 运行时不调用外部模型 API
+
+bundled_files:
+  - path: "../FIELD_DICT.md"
+    role: "字段字典"
+  - path: "../rules/terminology.yaml"
+    role: "术语锁定规则"
+  - path: "../rules/fidelity.yaml"
+    role: "保真抽取与核对规则"
+  - path: "../rules/self_check.yaml"
+    role: "交付前自检清单"
+  - path: "../scripts/main.py"
+    role: "统一入口 init/show/check/build/selfcheck"
+  - path: "../scripts/inspect_case.py"
+    role: "Step 1 盘点"
+  - path: "../scripts/build_glossary.py"
+    role: "Step 3 术语表自检"
+  - path: "../scripts/verify_result.py"
+    role: "Step 5 机械核验"
+  - path: "../scripts/compare.py"
+    role: "开发对照"
+
+notes:
+  - "examples/ 仅为合成示例，严禁作为正式案例结果提交。"
+  - "正式输入由平台提供：/input/case.json 与 task.md。"
+  - "最终产物写 /app/output，必须含 case_id 与 output_contract 全部字段（16 字段信封 + 内部双语数据）。"
+  - "统一入口 scripts/main.py（init/show/check/build/selfcheck）；build 无条件 finalize。"

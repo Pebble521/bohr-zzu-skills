@@ -1,0 +1,72 @@
+{
+  "case_id": "EXAMPLE-ONLY-DO-NOT-SUBMIT",
+  "input_id": "synthetic-public-health-methods",
+  "status": "success",
+  "task_scope": {
+    "requested": "写出方法与实验章节六类要素，并保证参数可溯源与正文数值可回溯",
+    "covered_sections": ["m1", "m2", "m3", "m4", "m5", "m6"],
+    "skipped_sections": []
+  },
+  "manuscript": {
+    "title": "合成监测队列的方法与实验（EXAMPLE ONLY）",
+    "narrative": "方法：纳入监测数据库快照 2024-01 中 12000 名成人，按 7:1:2 分层随机划分（seed 42）为训练、验证、测试三个子集。以学习率 0.01、批大小 64 训练 100 轮，随机种子 42，重复评估 5 次；测试集上基线模型 v1.2 准确率 0.71、所提方法 0.82，配对 t 检验 p=0.01（设置见文献[12]，流程图见图3）。"
+  },
+  "elements": {
+    "steps": [
+      {"step": 1, "input": "监测数据库快照 2024-01", "operation": "按预先登记的纳入标准抽取成人记录", "output": "12000 人分析队列", "decision": "重复记录去重后方可进入下一步"},
+      {"step": 2, "input": "分析队列", "operation": "按分层随机方式以 seed 42 划分 7:1:2", "output": "训练/验证/测试三个子集", "decision": "划分后锁定，不得用测试集调参"},
+      {"step": 3, "input": "训练集与配置", "operation": "以学习率 0.01、批大小 64 训练 100 轮", "output": "训练完成模型", "decision": "验证集指标连续下降则早停"}
+    ],
+    "setup": {
+      "hardware": "8 vCPU / 32 GB RAM（合成环境）",
+      "software": "Python 3.13, torch 2.3",
+      "train": "训练集拟合，100 轮",
+      "validation": "验证集用于超参选择与早停",
+      "test": "测试集仅用于最终评价，重复 5 次报告均值与标准差",
+      "repeats": 5
+    },
+    "parameters": [
+      {"name": "learning_rate", "value": 0.01, "unit": "dimensionless", "target": "optimizer", "source": {"type": "config", "locator": {"file": "config.yaml", "field": "learning_rate"}}},
+      {"name": "batch_size", "value": 64, "unit": "samples", "target": "dataloader", "source": {"type": "config", "locator": {"file": "config.yaml", "field": "batch_size"}}},
+      {"name": "epochs", "value": 100, "unit": "epoch", "target": "trainer", "source": {"type": "log", "locator": {"file": "run.log", "line": 7}}},
+      {"name": "seed", "value": 42, "unit": "integer", "target": "random_state", "source": {"type": "material", "locator": {"file": "m2", "field": "seed=42"}}}
+    ],
+    "dataset": {
+      "name": "Synthetic surveillance cohort",
+      "version": "2024-01",
+      "size": 12000,
+      "split_ratio": "7:1:2",
+      "random_method": "stratified random split, seed=42",
+      "subsets": {
+        "train": "模型参数拟合",
+        "validation": "超参选择与早停判断",
+        "test": "最终泛化能力评价"
+      }
+    },
+    "baseline": {
+      "target": "Baseline model",
+      "version": "v1.2",
+      "same_budget": "相同 100 轮训练预算、同一数据划分与同一评价指标",
+      "metrics": ["accuracy"],
+      "statistical_method": "paired t-test",
+      "observed": "基线准确率 0.71 vs 所提方法 0.82，差值 0.11，配对 t 检验 p=0.01"
+    },
+    "reproducibility": {
+      "code_version": "git commit abc1234",
+      "environment": "Python 3.13, torch 2.3, numpy 2.0",
+      "random_seed": "42",
+      "command": "python train.py --config config.yaml",
+      "data_access": "数据集版本 2024-01，经受控内部目录申请获取"
+    }
+  },
+  "limitations": [
+    {
+      "scenario": "当结局患病率低于 5% 时，校准漂移导致预测性能下降",
+      "scope": "仅适用于低患病率亚组的外推场景",
+      "action": "外推前需在该亚组重新校准"
+    }
+  ],
+  "uncertainty": [],
+  "changes": [],
+  "_warning": "合成示例，严禁提交"
+}

@@ -1,0 +1,50 @@
+# 资源声明｜写作09 方法与实验章节写作
+# 路径相对于本文件所在目录；本题不依赖任何外部下载资源。
+version: "1.0"
+name: methods-experiment-section-repro-kernel
+
+runtime:
+  language: python3
+  min_version: "3.8"
+  dependencies: []          # 全部脚本仅用 Python 标准库
+  preinstalled_paths: []    # 不声明未确认的路径
+
+bundled:
+  - path: ../SKILL.md
+    type: skill
+  - path: ../FIELD_DICT.md
+    type: documentation
+  - path: ../rules/kernel.yaml
+    type: rules
+  - path: ../rules/source_vocab.yaml
+    type: controlled_vocabulary
+  - path: ../rules/element_schema.yaml
+    type: rules
+  - path: ../rules/self_check.yaml
+    type: rules
+  - path: ../scripts/inspect_case.py
+    type: script
+  - path: ../scripts/check_repro.py
+    type: script
+  - path: ../scripts/verify_result.py
+    type: script
+  - path: ../scripts/compare.py
+    type: script
+  - path: ../examples/
+    type: examples
+    note: "全部为合成示例，标注 EXAMPLE-ONLY，严禁作为正式案例提交"
+
+# entry_points 以 SKILL 根目录（SKILL.md 所在目录，即 /skills/weekly-skill）为基准执行；
+# 运行期先 cd 到该目录，或把下面的相对路径替换为 /skills/weekly-skill/scripts/... 绝对路径。
+entry_points:
+  inspect: python3 scripts/inspect_case.py --case /input/case.json --out /app/work
+  kernel: python3 scripts/check_repro.py --result /app/work/result.json --case /input/case.json --out /app/work/check.json
+  selftest: python3 scripts/check_repro.py --selftest
+  verify: python3 scripts/verify_result.py --result /app/output/result.json --case /input/case.json --out /app/output/verification.json
+  compare: python3 scripts/compare.py --baseline BASELINE.json --skill /app/output/result.json --case /input/case.json --out /app/output/comparison.md  # 可选：仅在环境提供基础 Agent 结果时运行
+
+limits:
+  max_files: 50
+  max_file_kb: 500
+  max_total_mb: 2
+  no_symlinks: true

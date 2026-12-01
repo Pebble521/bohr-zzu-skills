@@ -1,0 +1,45 @@
+# 参数来源受控词表 + 异常处置矩阵
+# 供 check_repro.py 与 SKILL.md 异常处理引用。
+version: "1.0"
+
+allowed_source_types:
+  - value: config
+    meaning: "来自配置文件；locator.file 为配置文件名，locator.field 为字段路径"
+  - value: log
+    meaning: "来自实验日志；locator.file 为日志文件名，locator.line 为行号或 locator.field 为日志键"
+  - value: material
+    meaning: "来自原始材料正文的明确陈述；locator.file 为材料段稳定 ID（如 section_id），locator.field 为该段内的参数名或句首短语"
+  - value: author_confirm
+    meaning: "材料未记录但经作者书面确认；locator.file 为确认记录，locator.field 为条目"
+
+locator_rule: "locator 必须是对象，含 file，且含 field 或 line 至少一项；仅有 file 不够。material 来源的 file 用材料段稳定 ID，不得自建页码或编造文件名。"
+
+exception_matrix:
+  - code: MATERIAL_MISSING
+    status: cannot_determine
+    human_handoff: "人工补齐原始材料或标注无法判定；不得据领域标签补数据"
+  - code: CONFIG_CONFLICT
+    status: partial
+    human_handoff: "以配置文件为准并请作者书面确认差异；不得自行择一或静默通过"
+  - code: PARAM_UNSOURCED
+    status: partial
+    human_handoff: "向作者追问参数出处并补定位；未确认前列入 uncertainty 标 unsourced"
+  - code: DATASET_VERSION_AMBIGUOUS
+    status: cannot_determine
+    human_handoff: "向数据集负责人确认确切版本或快照日期；不得写最新/近期/待定"
+  - code: FIELD_UNREPORTED
+    status: partial
+    human_handoff: "字段确实缺失且已列入 uncertainty 时降级为警告；维持 null，向作者确认后补齐，不得编造"
+  - code: NARRATIVE_UNSOURCED_NUMBER
+    status: partial
+    human_handoff: "删除正文中原始材料找不到的数值，或补可靠来源；不得为段落顺畅补数值"
+  - code: VALUE_NOT_IN_MATERIAL
+    status: partial
+    human_handoff: "参数值须能在原始材料回溯；删除无出处数值或补定位"
+
+status_vocab:
+  - success
+  - partial
+  - cannot_determine
+  - refused
+status_rule: "非 success 必须写 status_reason 并指明人工接管位置"

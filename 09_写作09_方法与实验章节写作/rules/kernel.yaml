@@ -1,0 +1,62 @@
+# 内核判据：参数溯源 + 数值可回溯 + 六要素齐全
+# 供 check_repro.py 使用；每条判据均可脚本客观判定，不依赖主观感觉。
+version: "1.0"
+
+checks:
+  - id: C0
+    name: 原始材料可用
+    rule: "case.materials 须有非空文本，或 config/log 有可回溯数值；为空则无法做数值可回溯"
+    error_code: MATERIAL_MISSING
+  - id: C1
+    name: 六要素齐全
+    rule: "elements 须含 steps/setup/parameters/dataset/baseline/reproducibility 六类，逐类非空"
+    error_code: ELEMENT_MISSING
+    required_keys: [steps, setup, parameters, dataset, baseline, reproducibility]
+  - id: C1b
+    name: 步骤可执行
+    rule: "每条步骤须含 input/operation/output/decision；缺字段报 STEP_INCOMPLETE，已在 uncertainty 标注的缺失降级为 FIELD_UNREPORTED"
+    error_code: STEP_INCOMPLETE
+  - id: C1c
+    name: 实验设置齐全
+    rule: "setup 须含 hardware/software/train/validation/test/repeats；缺字段报 SETUP_INCOMPLETE，已在 uncertainty 标注的缺失降级为 FIELD_UNREPORTED"
+    error_code: SETUP_INCOMPLETE
+  - id: C2
+    name: 参数溯源
+    rule: "每个参数须含 name/value/unit/target/source；source.type 仅取 config/log/material/author_confirm，locator 须含 file 且含 field 或 line"
+    error_codes: [PARAM_TABLE_EMPTY, PARAM_FIELD_MISSING, PARAM_UNSOURCED, PARAM_VALUE_MISSING]
+    forbidden: "禁止为段落顺畅补数值；无来源即 unsourced 并报错"
+  - id: C3
+    name: 数值可回溯（不新增材料外事实）
+    rule: "参数表每个数值须可在原始材料中找到；正文每个数值（剔除引用/图表编号后）须可在原始材料中找到。不再要求正文集合==参数表集合，避免惩罚写全队列规模/划分比例/重复次数/基线指标等非参数数值的完整正文"
+    error_codes: [NARRATIVE_EMPTY, NARRATIVE_UNSOURCED_NUMBER, VALUE_NOT_IN_MATERIAL]
+    extraction:
+      drop_patterns: ["引用编号 [12] / [12,15-17]", "图表编号 图3 / Fig. 2 / Table 1", "括号年份引用 (2020)"]
+      keep_pattern: "\\d+(?:\\.\\d+)?%?"
+  - id: C4
+    name: 数据集与划分
+    rule: "名称/版本/规模/划分比例/随机方式/子集用途齐全；版本含混报错"
+    error_codes: [DATASET_INCOMPLETE, SUBSET_PURPOSE_MISSING]
+    special_error_code: DATASET_VERSION_AMBIGUOUS
+    vague_version_tokens: [latest, newest, recent, unknown, tbd, "n/a", "最新", "近期", "最近", "某个", "不详", "版本不明", "待定", "?"]
+  - id: C5
+    name: 对照实验
+    rule: "基线对象/版本/同预算条件/评价指标/统计方式齐全，observed 须含至少两个可比数值"
+    error_codes: [BASELINE_INCOMPLETE, BASELINE_ASSERTION_ONLY]
+    note: "「与基线比较」不得只是断言"
+  - id: C6
+    name: 复现清单
+    rule: "代码版本/环境/随机种子/命令/数据获取方式齐全，随机种子须为具体数值"
+    error_codes: [REPRO_INCOMPLETE, REPRO_SEED_INVALID]
+  - id: C7
+    name: 限制具体化
+    rule: "限制须指向具体失效场景；套话式限制报 warning"
+    warning_codes: [LIMITATION_MISSING, LIMITATION_VAGUE]
+    vague_limit_tokens: ["存在一定局限", "存在局限", "仍存在不足", "有待进一步", "需要进一步研究", "some limitations", "need further study"]
+  - id: X1
+    name: 配置一致
+    rule: "config 与 log 同键取值不一致时报 CONFIG_CONFLICT warning"
+    warning_code: CONFIG_CONFLICT
+
+verdict_rule: "有 error 判 FAIL；无 error 有 warning 判 PASS_WITH_WARNINGS；均无判 PASS"
+missing_field_rule: "steps/setup/dataset/baseline/reproducibility 的子字段缺失时，若已在 uncertainty 显式标注为材料未报告，则降级为 FIELD_UNREPORTED warning（suggested_status=partial），否则按各自 error_code 报错——防止逼 Agent 编造数据"
+status_rule: "MATERIAL_MISSING / DATASET_VERSION_AMBIGUOUS 建议 cannot_determine；存在 error / CONFIG_CONFLICT / FIELD_UNREPORTED 建议 partial；否则 success"

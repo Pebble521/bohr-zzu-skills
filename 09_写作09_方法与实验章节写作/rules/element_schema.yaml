@@ -1,0 +1,30 @@
+# 方法与实验章节六要素字段清单
+# 写全与写准的最小结构；内部字段名固定，官方 output_contract 优先映射。
+version: "1.0"
+
+elements:
+  steps:
+    required: [input, operation, output, decision]
+    rule: "逐步写清输入/操作/输出/判断条件，禁止把多步压成一句"
+  setup:
+    required: [hardware, software, train, validation, test, repeats]
+    rule: "训练/验证/测试分开描述，写清硬件、软件版本与重复次数，避免条件串台"
+  parameters:
+    item_required: [name, value, unit, target, source]
+    source_required: [type, locator]
+    rule: "逐参数溯源，source.type 受控，locator 含文件+字段或行"
+  dataset:
+    required: [name, version, size, split_ratio, random_method, subsets]
+    subsets_required: [train, validation, test]
+    rule: "名称/版本/规模/划分比例/随机方式/子集用途齐全，版本须具体"
+  baseline:
+    required: [target, version, same_budget, metrics, statistical_method, observed]
+    rule: "基线对象及版本、同预算条件、评价指标、统计方式齐全；observed 含至少两个可比数值"
+  reproducibility:
+    required: [code_version, environment, random_seed, command, data_access]
+    rule: "代码版本/环境/随机种子/命令/数据获取方式齐全，缺任一即报错"
+
+top_level:
+  required: [case_id, status, manuscript, elements, limitations, uncertainty]
+  status_with_reason: "非 success 时 status_reason 必填"
+  limitations_rule: "至少一条，指向具体失效场景；套话报 warning"

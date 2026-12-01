@@ -1,0 +1,52 @@
+# 交付前自检清单（16 项）
+version: "1.0"
+
+checks:
+  - id: S01
+    item: case_id 与 case.json 一致
+    how: "verify_result.py 检查 CASE_ID_MISMATCH"
+  - id: S02
+    item: output_contract 必填字段齐全
+    how: "verify_result.py 检查 CONTRACT_FIELD_MISSING；官方字段优先"
+  - id: S03
+    item: 六要素六类齐全
+    how: "check_repro.py C1，无 ELEMENT_MISSING"
+  - id: S04
+    item: 每步含输入/操作/输出/判断条件
+    how: "check_repro.py C1b，无 STEP_INCOMPLETE"
+  - id: S05
+    item: 训练/验证/测试分开且写清重复次数
+    how: "check_repro.py C1c，无 SETUP_INCOMPLETE"
+  - id: S06
+    item: 每个参数五字段齐全
+    how: "check_repro.py C2，无 PARAM_FIELD_MISSING / PARAM_TABLE_EMPTY"
+  - id: S07
+    item: 参数来源受控且定位到文件+字段或行
+    how: "check_repro.py C2，无 PARAM_UNSOURCED"
+  - id: S08
+    item: 正文数值都能在原始材料回溯（不新增材料外事实）
+    how: "check_repro.py C3，无 NARRATIVE_UNSOURCED_NUMBER"
+  - id: S09
+    item: 参数数值可在原始材料中回溯
+    how: "check_repro.py C3，无 VALUE_NOT_IN_MATERIAL"
+  - id: S10
+    item: 引用编号与图表编号已从数值抽取中剔除
+    how: "check_repro.py extract_numbers；示例 narrative 含 [12] 与 图3 仍 PASS"
+  - id: S11
+    item: 数据集六字段与三个子集用途齐全且版本具体
+    how: "check_repro.py C4，无 DATASET_INCOMPLETE / DATASET_VERSION_AMBIGUOUS"
+  - id: S12
+    item: 对照实验可比而非断言
+    how: "check_repro.py C5，无 BASELINE_INCOMPLETE / BASELINE_ASSERTION_ONLY"
+  - id: S13
+    item: 复现五项齐全且种子具体
+    how: "check_repro.py C6，无 REPRO_INCOMPLETE / REPRO_SEED_INVALID"
+  - id: S14
+    item: 限制指向具体失效场景
+    how: "check_repro.py C7，无 LIMITATION_VAGUE / LIMITATION_MISSING"
+  - id: S15
+    item: 状态诚实、缺口与冲突有人工接管位
+    how: "规则 source_vocab.yaml exception_matrix；非 success 有 status_reason"
+  - id: S16
+    item: 合成数字未进提交材料
+    how: "examples 全标 EXAMPLE-ONLY；README 实测记录标注合成不可提交"

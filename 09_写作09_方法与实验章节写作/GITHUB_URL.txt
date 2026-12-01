@@ -1,0 +1,7 @@
+https://github.com/Pebble521/bohr-zzu-skills/tree/main/09_写作09_方法与实验章节写作
+SKILL.md
+
+# 说明：
+# 第一行 = 本题作品在本仓库中的目录链接（已验证仓库为 Public）。
+# 第二行 = 评审优先查看的入口文件。
+# 提交到平台时，把第一行原样填入 GitHub 链接栏；不要填仓库首页。
